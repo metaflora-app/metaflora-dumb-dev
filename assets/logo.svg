@@ -1,43 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
 <title>Скетчноут Metaflora Dumb Dev</title>
 <style>
-  .bg{fill:#fffdf8}
+  .bg{fill:#fffefb}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .dash{stroke-dasharray:8 8}
+  .thin{stroke:#111;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
-  .h1{font-size:48px;font-weight:800}
-  .h2{font-size:30px;font-weight:800}
-  .body{font-size:22px}
-  .small{font-size:17px}
-  .tiny{font-size:14px}
-  .red{stroke:#e23b3b;fill:none}
-  .blue{stroke:#2676d8;fill:none}
-  .green{stroke:#2aa84a;fill:none}
-  .orange{stroke:#f28c28;fill:none}
+  .title{font-size:44px;font-weight:800}
+  .axis{font-size:23px}
+  .label{font-size:24px}
+  .small{font-size:18px}
+  .red{stroke:#e33232;fill:none}
+  .blue{stroke:#1768bd;fill:none}
+  .green{stroke:#24a044;fill:none}
   .purple{stroke:#8e44ad;fill:none}
-  .pink{stroke:#e56aa0;fill:none}
-  .gray{stroke:#747474;fill:none}
-  .fill-red{fill:#ffe0e0}
-  .fill-blue{fill:#e5f0ff}
-  .fill-green{fill:#e6f7df}
-  .fill-orange{fill:#fff0d9}
-  .fill-yellow{fill:#fff6bf}
-  .fill-gray{fill:#f1f1f1}
+  .orange{stroke:#f28c28;fill:none}
+  .brown{stroke:#8b572a;fill:none}
+  .pink{stroke:#df5f9b;fill:none}
+  .gray{stroke:#777;fill:none}
+  .yellow{stroke:#e2c600;fill:none}
+  .cyan{stroke:#16b8c8;fill:none}
 </style>
-<rect class="bg" x="0" y="0" width="512" height="512"/>
-
-<rect class="fill-yellow" x="56" y="64" width="400" height="360" rx="18"/>
-<path class="ink" d="M59 72 C111 60, 391 66, 451 71"/>
-<path class="ink" d="M452 71 C461 139, 458 370, 448 418"/>
-<path class="ink" d="M448 418 C381 430, 136 428, 62 420"/>
-<path class="ink" d="M62 420 C52 360, 54 139, 59 72"/>
-<path class="ink" d="M135 335 C180 230, 260 190, 350 142"/>
-<path class="green" style="stroke-width:18;stroke-linecap:round" d="M170 306 C195 250, 235 225, 275 205"/>
-<path class="green" style="stroke-width:18;stroke-linecap:round" d="M250 220 C280 178, 316 158, 365 132"/>
-<path class="ink" d="M185 190 C145 160, 125 132, 120 98 C165 104, 196 130, 210 170 Z"/>
-<path class="ink" d="M292 162 C305 112, 335 85, 382 78 C384 126, 357 158, 315 181 Z"/>
-<text class="txt h2" x="116" y="398">dumb-dev</text>
-<text class="txt body" x="128" y="430">режем лишнее</text>
-
+<rect class="bg" width="512" height="512"/>
+<path class="ink" d="M61 68 C143 56, 372 60, 449 68"/>
+<path class="ink" d="M449 68 C462 150, 459 346, 447 420"/>
+<path class="ink" d="M447 420 C367 432, 147 431, 61 420"/>
+<path class="ink" d="M61 420 C52 338, 53 148, 61 68"/>
+<path class="green" style="stroke-width:16" d="M145 335 C190 250, 260 198, 372 132"/>
+<path class="ink" d="M185 185 C148 160, 126 130, 120 98 C165 104, 198 132, 212 170 Z"/>
+<path class="ink" d="M292 164 C310 116, 338 88, 382 80 C382 128, 354 160, 316 182 Z"/>
+<text class="txt label" x="256" y="394" text-anchor="middle">dumb-dev</text>
+<text class="txt axis" x="256" y="430" text-anchor="middle">режет лишнее</text>
 </svg>

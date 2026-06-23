@@ -1,51 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1250" viewBox="0 0 1250 1250" role="img">
 <title>Скетчноут Metaflora Dumb Dev</title>
 <style>
-  .bg{fill:#fffdf8}
+  .bg{fill:#fffefb}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .dash{stroke-dasharray:8 8}
+  .thin{stroke:#111;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
-  .h1{font-size:48px;font-weight:800}
-  .h2{font-size:30px;font-weight:800}
-  .body{font-size:22px}
-  .small{font-size:17px}
-  .tiny{font-size:14px}
-  .red{stroke:#e23b3b;fill:none}
-  .blue{stroke:#2676d8;fill:none}
-  .green{stroke:#2aa84a;fill:none}
-  .orange{stroke:#f28c28;fill:none}
+  .title{font-size:44px;font-weight:800}
+  .axis{font-size:23px}
+  .label{font-size:24px}
+  .small{font-size:18px}
+  .red{stroke:#e33232;fill:none}
+  .blue{stroke:#1768bd;fill:none}
+  .green{stroke:#24a044;fill:none}
   .purple{stroke:#8e44ad;fill:none}
-  .pink{stroke:#e56aa0;fill:none}
-  .gray{stroke:#747474;fill:none}
-  .fill-red{fill:#ffe0e0}
-  .fill-blue{fill:#e5f0ff}
-  .fill-green{fill:#e6f7df}
-  .fill-orange{fill:#fff0d9}
-  .fill-yellow{fill:#fff6bf}
-  .fill-gray{fill:#f1f1f1}
+  .orange{stroke:#f28c28;fill:none}
+  .brown{stroke:#8b572a;fill:none}
+  .pink{stroke:#df5f9b;fill:none}
+  .gray{stroke:#777;fill:none}
+  .yellow{stroke:#e2c600;fill:none}
+  .cyan{stroke:#16b8c8;fill:none}
 </style>
-<rect class="bg" x="0" y="0" width="1400" height="860"/>
-
-<text class="txt h1" x="405" y="70">короткий путь или тупые вопросы</text>
-<text class="txt body" x="300" y="115">если сложность не может объясниться, она не проходит</text>
-<rect class="fill-blue" x="95" y="170" width="1210" height="560" rx="18"/>
-<path class="ink" d="M98 178 C150 166, 1240 172, 1300 177"/>
-<path class="ink" d="M1301 177 C1310 245, 1307 676, 1297 724"/>
-<path class="ink" d="M1297 724 C1230 736, 175 734, 101 726"/>
-<path class="ink" d="M101 726 C91 666, 93 245, 98 178"/>
-<text class="txt h2" x="145" y="235">1. не делать вообще</text>
-<text class="txt h2" x="145" y="295">2. переиспользовать код проекта</text>
-<text class="txt h2" x="145" y="355">3. stdlib</text>
-<text class="txt h2" x="145" y="415">4. browser / node / platform</text>
-<text class="txt h2" x="145" y="475">5. уже установленная зависимость</text>
-<text class="txt h2" x="145" y="535">6. одна функция</text>
-<text class="txt h2" x="145" y="595">7. новый код, если он выжил</text>
-<path class="ink" d="M710 230 C850 220, 1000 255, 1115 330 S1260 490, 1160 600 S895 675, 760 610"/>
-<text class="txt h2" x="775" y="310">тупой вопрос:</text>
-<text class="txt body" x="775" y="370">&quot;объясни как тупому:</text>
-<text class="txt body" x="775" y="410">зачем нам event bus,</text>
-<text class="txt body" x="775" y="450">если событие одно?&quot;</text>
-<text class="txt body" x="310" y="785">это экономит code tokens, review tokens, debugging tokens и будущую поддержку</text>
-
+<rect class="bg" width="1250" height="1250"/>
+<text class="txt title" x="625" y="74" text-anchor="middle">Самый короткий путь</text>
+<path class="ink" d="M141 135 C223 123, 400 127, 477 135"/>
+<path class="ink" d="M477 135 C490 217, 487 173, 475 247"/>
+<path class="ink" d="M475 247 C395 259, 227 258, 141 247"/>
+<path class="ink" d="M141 247 C132 165, 133 215, 141 135"/>
+<path class="red" style="stroke-width:4" d="M153 162 L197 162"/>
+<text class="txt axis" x="217" y="169" text-anchor="start">сразу новое</text>
+<path class="blue" style="stroke-width:4" d="M153 210 L197 210"/>
+<text class="txt axis" x="217" y="217" text-anchor="start">через лестницу</text>
+<text class="txt axis" x="102" y="250" text-anchor="end">100</text>
+<text class="txt axis" x="102" y="578" text-anchor="end">50</text>
+<text class="txt axis" x="102" y="906" text-anchor="end">0</text>
+<text class="txt axis" x="120" y="1024" text-anchor="middle">ничего</text>
+<text class="txt axis" x="370" y="1024" text-anchor="middle">проект</text>
+<text class="txt axis" x="620" y="1024" text-anchor="middle">стандарт</text>
+<text class="txt axis" x="870" y="1024" text-anchor="middle">функция</text>
+<text class="txt axis" x="1120" y="1024" text-anchor="middle">новое</text>
+<path class="ink" d="M120 160 L120 980 L1120 980"/>
+  <text class="txt axis" x="42" y="570" text-anchor="middle" transform="rotate(-90 42 570)">стоимость</text>
+<text class="txt axis" x="620" y="1080" text-anchor="middle">выбор</text>
+<path class="red" style="stroke-width:5" d="M120 795.6 L370 696 L620 549.5999999999999 L870 392.6 L1120 221.60000000000002"/>
+<path class="red" style="stroke-width:3" d="M1138 207.60000000000002 L1144 219.60000000000002 L1158 221.60000000000002 L1148 231.60000000000002 L1151 245.60000000000002 L1138 238.60000000000002 L1125 245.60000000000002 L1128 231.60000000000002 L1118 221.60000000000002 L1132 219.60000000000002 Z"/>
+<text class="txt label" x="1168" y="233.60000000000002" text-anchor="start">95</text>
+<path class="blue" style="stroke-width:5" d="M120 828.4 L370 819 L620 795.6 L870 794.4 L1120 779.2"/>
+<path class="blue" style="stroke-width:3" d="M1138 765.2 L1144 777.2 L1158 779.2 L1148 789.2 L1151 803.2 L1138 796.2 L1125 803.2 L1128 789.2 L1118 779.2 L1132 777.2 Z"/>
+<text class="txt label" x="1168" y="791.2" text-anchor="start">24</text>
+<text class="txt axis" x="625" y="1185" text-anchor="middle">сначала ищем готовое, только потом пишем новое</text>
 </svg>

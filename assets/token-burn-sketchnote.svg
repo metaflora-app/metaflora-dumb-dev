@@ -1,56 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1250" viewBox="0 0 1250 1250" role="img">
 <title>Скетчноут Metaflora Dumb Dev</title>
 <style>
-  .bg{fill:#fffdf8}
+  .bg{fill:#fffefb}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .dash{stroke-dasharray:8 8}
+  .thin{stroke:#111;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
-  .h1{font-size:48px;font-weight:800}
-  .h2{font-size:30px;font-weight:800}
-  .body{font-size:22px}
-  .small{font-size:17px}
-  .tiny{font-size:14px}
-  .red{stroke:#e23b3b;fill:none}
-  .blue{stroke:#2676d8;fill:none}
-  .green{stroke:#2aa84a;fill:none}
-  .orange{stroke:#f28c28;fill:none}
+  .title{font-size:44px;font-weight:800}
+  .axis{font-size:23px}
+  .label{font-size:24px}
+  .small{font-size:18px}
+  .red{stroke:#e33232;fill:none}
+  .blue{stroke:#1768bd;fill:none}
+  .green{stroke:#24a044;fill:none}
   .purple{stroke:#8e44ad;fill:none}
-  .pink{stroke:#e56aa0;fill:none}
-  .gray{stroke:#747474;fill:none}
-  .fill-red{fill:#ffe0e0}
-  .fill-blue{fill:#e5f0ff}
-  .fill-green{fill:#e6f7df}
-  .fill-orange{fill:#fff0d9}
-  .fill-yellow{fill:#fff6bf}
-  .fill-gray{fill:#f1f1f1}
+  .orange{stroke:#f28c28;fill:none}
+  .brown{stroke:#8b572a;fill:none}
+  .pink{stroke:#df5f9b;fill:none}
+  .gray{stroke:#777;fill:none}
+  .yellow{stroke:#e2c600;fill:none}
+  .cyan{stroke:#16b8c8;fill:none}
 </style>
-<rect class="bg" x="0" y="0" width="1400" height="820"/>
-
-<text class="txt h1" x="450" y="70">eat these tokens</text>
-<text class="txt body" x="345" y="115">пустой вывод становится фастфудом. полезное выживает.</text>
-<path class="ink" d="M145 690 L1260 690"/>
-<path class="ink" d="M145 690 L145 170"/>
-<text class="txt body" x="82" y="190">токены</text>
-<text class="txt body" x="1120" y="735">вывод агента</text>
-<path class="red" style="stroke-width:7" d="M170 220 C310 250, 410 300, 530 355 S760 470, 930 575 S1110 645, 1240 665"/>
-<path class="green" style="stroke-width:7" d="M170 585 C330 585, 500 580, 670 575 S990 570, 1240 568"/>
-<text class="txt h2" x="865" y="388">до: буфет из эссе</text>
-<text class="txt body" x="890" y="430">прелюдии, пересказ промпта,</text>
-<text class="txt body" x="890" y="468">объяснение очевидного</text>
-<text class="txt h2" x="860" y="618">после: полезный остаток</text>
-<text class="txt body" x="890" y="658">сделано / пропущено / почему / check</text>
-<rect class="fill-orange" x="220" y="255" width="400" height="220" rx="18"/>
-<path class="ink" d="M223 263 C275 251, 555 257, 615 262"/>
-<path class="ink" d="M616 262 C625 330, 622 421, 612 469"/>
-<path class="ink" d="M612 469 C545 481, 300 479, 226 471"/>
-<path class="ink" d="M226 471 C216 411, 218 330, 223 263"/>
-<text class="txt h2" x="260" y="315">burger: 420 токенов</text>
-<text class="txt body" x="260" y="360">съедено - очевидное объяснение</text>
-<text class="txt h2" x="260" y="410">fries: 180 токенов</text>
-<text class="txt body" x="260" y="455">съедено - &quot;several ways...&quot;</text>
-<circle cx="250" cy="610" r="32" class="fill-yellow"/>
-<path class="ink" d="M226 610 C238 590, 264 590, 276 610 C264 632, 238 632, 226 610"/>
-<text class="txt h2" x="300" y="620">скорми мне токены. я верну diff.</text>
-
+<rect class="bg" width="1250" height="1250"/>
+<text class="txt title" x="625" y="74" text-anchor="middle">Съедаем токены</text>
+<path class="ink" d="M141 135 C223 123, 400 127, 477 135"/>
+<path class="ink" d="M477 135 C490 217, 487 173, 475 247"/>
+<path class="ink" d="M475 247 C395 259, 227 258, 141 247"/>
+<path class="ink" d="M141 247 C132 165, 133 215, 141 135"/>
+<path class="red" style="stroke-width:4" d="M153 162 L197 162"/>
+<text class="txt axis" x="217" y="169" text-anchor="start">без режима</text>
+<path class="blue" style="stroke-width:4" d="M153 210 L197 210"/>
+<text class="txt axis" x="217" y="217" text-anchor="start">dumb-dev</text>
+<text class="txt axis" x="102" y="250" text-anchor="end">900</text>
+<text class="txt axis" x="102" y="578" text-anchor="end">500</text>
+<text class="txt axis" x="102" y="906" text-anchor="end">100</text>
+<text class="txt axis" x="120" y="1024" text-anchor="middle">план</text>
+<text class="txt axis" x="450" y="1024" text-anchor="middle">эссе</text>
+<text class="txt axis" x="780" y="1024" text-anchor="middle">код</text>
+<text class="txt axis" x="1120" y="1024" text-anchor="middle">итог</text>
+<path class="ink" d="M120 160 L120 980 L1120 980"/>
+  <text class="txt axis" x="42" y="570" text-anchor="middle" transform="rotate(-90 42 570)">вывод</text>
+<text class="txt axis" x="620" y="1080" text-anchor="middle">ответ агента</text>
+<path class="red" style="stroke-width:5" d="M120 689 L453.3333333333333 474.6 L786.6666666666666 336.4 L1120 277.79999999999995"/>
+<path class="red" style="stroke-width:3" d="M1138 256.79999999999995 L1144 268.79999999999995 L1158 270.79999999999995 L1148 280.79999999999995 L1151 294.79999999999995 L1138 287.79999999999995 L1125 294.79999999999995 L1128 280.79999999999995 L1118 270.79999999999995 L1132 268.79999999999995 Z"/>
+<text class="txt label" x="1168" y="282.79999999999995" text-anchor="start">860</text>
+<path class="blue" style="stroke-width:5" d="M120 844.8 L453.3333333333333 868.2 L786.6666666666666 869.4 L1120 884.6"/>
+<path class="blue" style="stroke-width:3" d="M1138 863.6 L1144 875.6 L1158 877.6 L1148 887.6 L1151 901.6 L1138 894.6 L1125 901.6 L1128 887.6 L1118 877.6 L1132 875.6 Z"/>
+<text class="txt label" x="1168" y="889.6" text-anchor="start">120</text>
+<text class="txt axis" x="625" y="1185" text-anchor="middle">съедаем прелюдии, пересказ задачи и очевидные объяснения</text>
 </svg>

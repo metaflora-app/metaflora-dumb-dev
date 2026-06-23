@@ -1,74 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1250" viewBox="0 0 1250 1250" role="img">
 <title>Скетчноут Metaflora Dumb Dev</title>
 <style>
-  .bg{fill:#fffdf8}
+  .bg{fill:#fffefb}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .dash{stroke-dasharray:8 8}
+  .thin{stroke:#111;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
-  .h1{font-size:48px;font-weight:800}
-  .h2{font-size:30px;font-weight:800}
-  .body{font-size:22px}
-  .small{font-size:17px}
-  .tiny{font-size:14px}
-  .red{stroke:#e23b3b;fill:none}
-  .blue{stroke:#2676d8;fill:none}
-  .green{stroke:#2aa84a;fill:none}
-  .orange{stroke:#f28c28;fill:none}
+  .title{font-size:44px;font-weight:800}
+  .axis{font-size:23px}
+  .label{font-size:24px}
+  .small{font-size:18px}
+  .red{stroke:#e33232;fill:none}
+  .blue{stroke:#1768bd;fill:none}
+  .green{stroke:#24a044;fill:none}
   .purple{stroke:#8e44ad;fill:none}
-  .pink{stroke:#e56aa0;fill:none}
-  .gray{stroke:#747474;fill:none}
-  .fill-red{fill:#ffe0e0}
-  .fill-blue{fill:#e5f0ff}
-  .fill-green{fill:#e6f7df}
-  .fill-orange{fill:#fff0d9}
-  .fill-yellow{fill:#fff6bf}
-  .fill-gray{fill:#f1f1f1}
+  .orange{stroke:#f28c28;fill:none}
+  .brown{stroke:#8b572a;fill:none}
+  .pink{stroke:#df5f9b;fill:none}
+  .gray{stroke:#777;fill:none}
+  .yellow{stroke:#e2c600;fill:none}
+  .cyan{stroke:#16b8c8;fill:none}
 </style>
-<rect class="bg" x="0" y="0" width="1400" height="820"/>
-
-<text class="txt h1" x="395" y="78">Metaflora Dumb Dev</text>
-<text class="txt body" x="292" y="122">минимализм + грубый стоп-кран для лишнего кода и токенов</text>
-<rect class="fill-blue" x="80" y="185" width="330" height="210" rx="18"/>
-<path class="ink" d="M83 193 C135 181, 345 187, 405 192"/>
-<path class="ink" d="M406 192 C415 260, 412 341, 402 389"/>
-<path class="ink" d="M402 389 C335 401, 160 399, 86 391"/>
-<path class="ink" d="M86 391 C76 331, 78 260, 83 193"/>
-<text class="txt h2" x="125" y="240">минимализм</text>
-<text class="txt body" x="112" y="282">ленивый senior mode</text>
-<text class="txt body" x="112" y="322">yagni / stdlib / native</text>
-<text class="txt body" x="112" y="360">короткий рабочий путь</text>
-<path class="ink" d="M425 290 C481 265, 529 315, 585 290"/>
-<path class="ink" d="M585 290 L569.8020973409638 299.64488230962195"/>
-<path class="ink" d="M585 290 L569.8020973409638 280.35511769037805"/>
-<rect class="fill-yellow" x="585" y="165" width="350" height="250" rx="18"/>
-<path class="ink" d="M588 173 C640 161, 870 167, 930 172"/>
-<path class="ink" d="M931 172 C940 240, 937 361, 927 409"/>
-<path class="ink" d="M927 409 C860 421, 665 419, 591 411"/>
-<path class="ink" d="M591 411 C581 351, 583 240, 588 173"/>
-<text class="txt h2" x="620" y="225">metaflora-dumb-dev</text>
-<text class="txt body" x="628" y="267">тот же нерв</text>
-<text class="txt body" x="628" y="306">но грубее к лишнему</text>
-<text class="txt body" x="628" y="346">и ест пустые токены</text>
-<path class="ink" d="M950 290 C1006 265, 1054 315, 1110 290"/>
-<path class="ink" d="M1110 290 L1094.8020973409637 299.64488230962195"/>
-<path class="ink" d="M1110 290 L1094.8020973409637 280.35511769037805"/>
-<rect class="fill-green" x="1110" y="185" width="230" height="210" rx="18"/>
-<path class="ink" d="M1113 193 C1165 181, 1275 187, 1335 192"/>
-<path class="ink" d="M1336 192 C1345 260, 1342 341, 1332 389"/>
-<path class="ink" d="M1332 389 C1265 401, 1190 399, 1116 391"/>
-<path class="ink" d="M1116 391 C1106 331, 1108 260, 1113 193"/>
-<text class="txt h2" x="1144" y="240">итог</text>
-<text class="txt body" x="1140" y="282">- меньше файлов</text>
-<text class="txt body" x="1140" y="322">- меньше deps</text>
-<text class="txt body" x="1140" y="362">- меньше токенов</text>
-<path class="red" style="stroke-width:6" d="M170 565 C285 520, 420 535, 540 505 S780 470, 920 510 S1145 580, 1270 520"/>
-<path class="blue" style="stroke-width:6" d="M170 645 C310 630, 450 635, 590 610 S840 585, 1030 592 S1190 604, 1270 590"/>
-<text class="txt body" x="155" y="545">обычный AI: 9 файлов, 2 deps, 1400 токенов</text>
-<text class="txt body" x="155" y="700">dumb-dev: 1 файл, 0 deps, 180 токенов</text>
-<text class="txt small" x="1115" y="515">до</text>
-<text class="txt small" x="1115" y="632">после</text>
-<path class="ink" d="M118 725 L1295 725"/>
-<path class="ink" d="M118 725 L118 495"/>
-
+<rect class="bg" width="1250" height="1250"/>
+<text class="txt title" x="625" y="74" text-anchor="middle">Расход токенов на задачу</text>
+<path class="ink" d="M141 135 C223 123, 400 127, 477 135"/>
+<path class="ink" d="M477 135 C490 217, 487 221, 475 295"/>
+<path class="ink" d="M475 295 C395 307, 227 306, 141 295"/>
+<path class="ink" d="M141 295 C132 213, 133 215, 141 135"/>
+<path class="red" style="stroke-width:4" d="M153 162 L197 162"/>
+<text class="txt axis" x="217" y="169" text-anchor="start">обычный агент</text>
+<path class="blue" style="stroke-width:4" d="M153 210 L197 210"/>
+<text class="txt axis" x="217" y="217" text-anchor="start">dumb-dev</text>
+<path class="green" style="stroke-width:4" d="M153 258 L197 258"/>
+<text class="txt axis" x="217" y="265" text-anchor="start">ручной сеньор</text>
+<text class="txt axis" x="102" y="250" text-anchor="end">1200</text>
+<text class="txt axis" x="102" y="496" text-anchor="end">800</text>
+<text class="txt axis" x="102" y="742" text-anchor="end">400</text>
+<text class="txt axis" x="102" y="988" text-anchor="end">0</text>
+<text class="txt axis" x="120" y="1024" text-anchor="middle">старт</text>
+<text class="txt axis" x="450" y="1024" text-anchor="middle">код</text>
+<text class="txt axis" x="780" y="1024" text-anchor="middle">ревью</text>
+<text class="txt axis" x="1120" y="1024" text-anchor="middle">итог</text>
+<path class="ink" d="M120 160 L120 980 L1120 980"/>
+  <text class="txt axis" x="42" y="570" text-anchor="middle" transform="rotate(-90 42 570)">токены</text>
+<text class="txt axis" x="620" y="1080" text-anchor="middle">шаги работы</text>
+<path class="red" style="stroke-width:5" d="M120 910.4 L320 778 L520 607 L720 392.6 L920 254.39999999999998 L1120 195.80000000000007"/>
+<path class="red" style="stroke-width:3" d="M1138 174.80000000000007 L1144 186.80000000000007 L1158 188.80000000000007 L1148 198.80000000000007 L1151 212.80000000000007 L1138 205.80000000000007 L1125 212.80000000000007 L1128 198.80000000000007 L1118 188.80000000000007 L1132 186.80000000000007 Z"/>
+<text class="txt label" x="1168" y="200.80000000000007" text-anchor="start">1180</text>
+<path class="blue" style="stroke-width:5" d="M120 918.6 L320 892.8 L520 861.2 L720 843.6 L920 812 L1120 802.6"/>
+<path class="blue" style="stroke-width:3" d="M1138 781.6 L1144 793.6 L1158 795.6 L1148 805.6 L1151 819.6 L1138 812.6 L1125 819.6 L1128 805.6 L1118 795.6 L1132 793.6 Z"/>
+<text class="txt label" x="1168" y="807.6" text-anchor="start">260</text>
+<path class="green" style="stroke-width:5" d="M120 910.4 L320 860 L520 795.6 L720 761.6 L920 713.6 L1120 687.8"/>
+<path class="green" style="stroke-width:3" d="M1138 666.8 L1144 678.8 L1158 680.8 L1148 690.8 L1151 704.8 L1138 697.8 L1125 704.8 L1128 690.8 L1118 680.8 L1132 678.8 Z"/>
+<text class="txt label" x="1168" y="692.8" text-anchor="start">420</text>
+<text class="txt axis" x="625" y="1185" text-anchor="middle">dumb-dev не объясняет очевидное и не строит лишние слои</text>
 </svg>

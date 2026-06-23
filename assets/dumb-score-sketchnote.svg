@@ -1,59 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="1250" viewBox="0 0 1250 1250" role="img">
 <title>Скетчноут Metaflora Dumb Dev</title>
 <style>
-  .bg{fill:#fffdf8}
+  .bg{fill:#fffefb}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .dash{stroke-dasharray:8 8}
+  .thin{stroke:#111;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
-  .h1{font-size:48px;font-weight:800}
-  .h2{font-size:30px;font-weight:800}
-  .body{font-size:22px}
-  .small{font-size:17px}
-  .tiny{font-size:14px}
-  .red{stroke:#e23b3b;fill:none}
-  .blue{stroke:#2676d8;fill:none}
-  .green{stroke:#2aa84a;fill:none}
-  .orange{stroke:#f28c28;fill:none}
+  .title{font-size:44px;font-weight:800}
+  .axis{font-size:23px}
+  .label{font-size:24px}
+  .small{font-size:18px}
+  .red{stroke:#e33232;fill:none}
+  .blue{stroke:#1768bd;fill:none}
+  .green{stroke:#24a044;fill:none}
   .purple{stroke:#8e44ad;fill:none}
-  .pink{stroke:#e56aa0;fill:none}
-  .gray{stroke:#747474;fill:none}
-  .fill-red{fill:#ffe0e0}
-  .fill-blue{fill:#e5f0ff}
-  .fill-green{fill:#e6f7df}
-  .fill-orange{fill:#fff0d9}
-  .fill-yellow{fill:#fff6bf}
-  .fill-gray{fill:#f1f1f1}
+  .orange{stroke:#f28c28;fill:none}
+  .brown{stroke:#8b572a;fill:none}
+  .pink{stroke:#df5f9b;fill:none}
+  .gray{stroke:#777;fill:none}
+  .yellow{stroke:#e2c600;fill:none}
+  .cyan{stroke:#16b8c8;fill:none}
 </style>
-<rect class="bg" x="0" y="0" width="1400" height="820"/>
-
-<text class="txt h1" x="500" y="70">dumb-score</text>
-<text class="txt body" x="360" y="115">оценка того, как сильно код пытался выглядеть умным</text>
-<rect class="fill-green" x="95" y="170" width="540" height="520" rx="18"/>
-<path class="ink" d="M98 178 C150 166, 570 172, 630 177"/>
-<path class="ink" d="M631 177 C640 245, 637 636, 627 684"/>
-<path class="ink" d="M627 684 C560 696, 175 694, 101 686"/>
-<path class="ink" d="M101 686 C91 626, 93 245, 98 178"/>
-<text class="txt h2" x="145" y="230">плюсы за полезную тупость</text>
-<text class="txt body" x="145" y="295">+20 удалил лишние файлы</text>
-<text class="txt body" x="145" y="345">+15 переиспользовал helper</text>
-<text class="txt body" x="145" y="395">+10 stdlib/native feature</text>
-<text class="txt body" x="145" y="445">+10 убрал зависимость</text>
-<text class="txt body" x="145" y="495">+8 сократил output tokens</text>
-<text class="txt body" x="145" y="545">+5 один tiny runnable check</text>
-<rect class="fill-red" x="765" y="170" width="540" height="520" rx="18"/>
-<path class="ink" d="M768 178 C820 166, 1240 172, 1300 177"/>
-<path class="ink" d="M1301 177 C1310 245, 1307 636, 1297 684"/>
-<path class="ink" d="M1297 684 C1230 696, 845 694, 771 686"/>
-<path class="ink" d="M771 686 C761 626, 763 245, 768 178"/>
-<text class="txt h2" x="815" y="230">штрафы за clown architecture</text>
-<text class="txt body" x="815" y="295">-25 dep ради одной функции</text>
-<text class="txt body" x="815" y="345">-20 абстракция с одной impl</text>
-<text class="txt body" x="815" y="395">-18 пять файлов ради if</text>
-<text class="txt body" x="815" y="445">-15 config никто не меняет</text>
-<text class="txt body" x="815" y="495">-12 future TODO без триггера</text>
-<text class="txt body" x="815" y="545">-8 снова перечитал весь repo</text>
-<path class="ink" d="M642 452 C690 415, 720 415, 758 452"/>
-<text class="txt h2" x="545" y="747">вердикт: 38/100 - код надел костюм, чтобы сходить за молоком</text>
-
+<rect class="bg" width="1250" height="1250"/>
+<text class="txt title" x="625" y="74" text-anchor="middle">Оценка dumb-score</text>
+<path class="ink" d="M141 135 C223 123, 400 127, 477 135"/>
+<path class="ink" d="M477 135 C490 217, 487 173, 475 247"/>
+<path class="ink" d="M475 247 C395 259, 227 258, 141 247"/>
+<path class="ink" d="M141 247 C132 165, 133 215, 141 135"/>
+<path class="red" style="stroke-width:4" d="M153 162 L197 162"/>
+<text class="txt axis" x="217" y="169" text-anchor="start">хорошо</text>
+<path class="blue" style="stroke-width:4" d="M153 210 L197 210"/>
+<text class="txt axis" x="217" y="217" text-anchor="start">плохо</text>
+<text class="txt axis" x="102" y="250" text-anchor="end">100</text>
+<text class="txt axis" x="102" y="479.6" text-anchor="end">70</text>
+<text class="txt axis" x="102" y="709.2" text-anchor="end">40</text>
+<text class="txt axis" x="102" y="988" text-anchor="end">0</text>
+<text class="txt axis" x="120" y="1024" text-anchor="middle">стандарт</text>
+<text class="txt axis" x="370" y="1024" text-anchor="middle">хелпер</text>
+<text class="txt axis" x="620" y="1024" text-anchor="middle">слой</text>
+<text class="txt axis" x="870" y="1024" text-anchor="middle">фабрика</text>
+<text class="txt axis" x="1120" y="1024" text-anchor="middle">пакет</text>
+<path class="ink" d="M120 160 L120 980 L1120 980"/>
+  <text class="txt axis" x="42" y="570" text-anchor="middle" transform="rotate(-90 42 570)">баллы</text>
+<text class="txt axis" x="620" y="1080" text-anchor="middle">тип решения</text>
+<path class="red" style="stroke-width:5" d="M120 254.39999999999998 L370 294.20000000000005 L620 385.6 L870 458.20000000000005 L1120 500.40000000000003"/>
+<path class="red" style="stroke-width:3" d="M1138 486.40000000000003 L1144 498.40000000000003 L1158 500.40000000000003 L1148 510.40000000000003 L1151 524.4000000000001 L1138 517.4000000000001 L1125 524.4000000000001 L1128 510.40000000000003 L1118 500.40000000000003 L1132 498.40000000000003 Z"/>
+<text class="txt label" x="1168" y="512.4000000000001" text-anchor="start">91</text>
+<path class="blue" style="stroke-width:5" d="M120 385.6 L370 507.40000000000003 L620 607 L870 704.2 L1120 779.2"/>
+<path class="blue" style="stroke-width:3" d="M1138 765.2 L1144 777.2 L1158 779.2 L1148 789.2 L1151 803.2 L1138 796.2 L1125 803.2 L1128 789.2 L1118 779.2 L1132 777.2 Z"/>
+<text class="txt label" x="1168" y="791.2" text-anchor="start">28</text>
+<text class="txt axis" x="625" y="1185" text-anchor="middle">чем больше лишних слоёв, тем ниже оценка</text>
 </svg>

@@ -8,44 +8,27 @@ const assets = path.join(root, 'assets');
 fs.mkdirSync(assets, { recursive: true });
 
 const css = `
-  .bg{fill:#fffdf8}
+  .bg{fill:#fffefb}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-  .dash{stroke-dasharray:8 8}
+  .thin{stroke:#111;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
   .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
-  .h1{font-size:48px;font-weight:800}
-  .h2{font-size:30px;font-weight:800}
-  .body{font-size:22px}
-  .small{font-size:17px}
-  .tiny{font-size:14px}
-  .red{stroke:#e23b3b;fill:none}
-  .blue{stroke:#2676d8;fill:none}
-  .green{stroke:#2aa84a;fill:none}
-  .orange{stroke:#f28c28;fill:none}
+  .title{font-size:44px;font-weight:800}
+  .axis{font-size:23px}
+  .label{font-size:24px}
+  .small{font-size:18px}
+  .red{stroke:#e33232;fill:none}
+  .blue{stroke:#1768bd;fill:none}
+  .green{stroke:#24a044;fill:none}
   .purple{stroke:#8e44ad;fill:none}
-  .pink{stroke:#e56aa0;fill:none}
-  .gray{stroke:#747474;fill:none}
-  .fill-red{fill:#ffe0e0}
-  .fill-blue{fill:#e5f0ff}
-  .fill-green{fill:#e6f7df}
-  .fill-orange{fill:#fff0d9}
-  .fill-yellow{fill:#fff6bf}
-  .fill-gray{fill:#f1f1f1}
+  .orange{stroke:#f28c28;fill:none}
+  .brown{stroke:#8b572a;fill:none}
+  .pink{stroke:#df5f9b;fill:none}
+  .gray{stroke:#777;fill:none}
+  .yellow{stroke:#e2c600;fill:none}
+  .cyan{stroke:#16b8c8;fill:none}
 `;
 
-function svg(width, height, body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
-<title>Скетчноут Metaflora Dumb Dev</title>
-<style>${css}</style>
-<rect class="bg" x="0" y="0" width="${width}" height="${height}"/>
-${body}
-</svg>
-`;
-}
-
-function text(x, y, value, cls = 'body') {
-  return `<text class="txt ${cls}" x="${x}" y="${y}">${escapeXml(value)}</text>`;
-}
+const colors = ['red', 'blue', 'green', 'purple', 'orange', 'brown', 'pink', 'gray', 'cyan', 'yellow'];
 
 function escapeXml(value) {
   return String(value)
@@ -55,199 +38,202 @@ function escapeXml(value) {
     .replace(/"/g, '&quot;');
 }
 
-function box(x, y, w, h, fill = 'fill-gray') {
-  return `<rect class="${fill}" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/>
-<path class="ink" d="M${x + 3} ${y + 8} C${x + 55} ${y - 4}, ${x + w - 65} ${y + 2}, ${x + w - 5} ${y + 7}"/>
-<path class="ink" d="M${x + w - 4} ${y + 7} C${x + w + 5} ${y + 75}, ${x + w + 2} ${y + h - 54}, ${x + w - 8} ${y + h - 6}"/>
-<path class="ink" d="M${x + w - 8} ${y + h - 6} C${x + w - 75} ${y + h + 6}, ${x + 80} ${y + h + 4}, ${x + 6} ${y + h - 4}"/>
-<path class="ink" d="M${x + 6} ${y + h - 4} C${x - 4} ${y + h - 64}, ${x - 2} ${y + 75}, ${x + 3} ${y + 8}"/>`;
+function text(x, y, value, cls = 'label', anchor = 'start') {
+  return `<text class="txt ${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${escapeXml(value)}</text>`;
 }
 
-function arrow(x1, y1, x2, y2, cls = 'ink') {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const angle = Math.atan2(dy, dx);
-  const a1 = angle + Math.PI * 0.82;
-  const a2 = angle - Math.PI * 0.82;
-  const len = 18;
-  const p1 = `${x2 + Math.cos(a1) * len} ${y2 + Math.sin(a1) * len}`;
-  const p2 = `${x2 + Math.cos(a2) * len} ${y2 + Math.sin(a2) * len}`;
-  return `<path class="${cls}" d="M${x1} ${y1} C${x1 + dx * 0.35} ${y1 - 25}, ${x1 + dx * 0.65} ${y2 + 25}, ${x2} ${y2}"/>
-<path class="${cls}" d="M${x2} ${y2} L${p1}"/>
-<path class="${cls}" d="M${x2} ${y2} L${p2}"/>`;
+function rotatedText(x, y, value, cls = 'label') {
+  return `<text class="txt ${cls}" x="${x}" y="${y}" text-anchor="middle" transform="rotate(-90 ${x} ${y})">${escapeXml(value)}</text>`;
 }
 
-function write(name, content) {
-  fs.writeFileSync(path.join(assets, name), content, 'utf8');
+function roughRect(x, y, w, h) {
+  return `<path class="ink" d="M${x + 6} ${y + 10} C${x + 88} ${y - 2}, ${x + w - 85} ${y + 2}, ${x + w - 8} ${y + 10}"/>
+<path class="ink" d="M${x + w - 8} ${y + 10} C${x + w + 5} ${y + 92}, ${x + w + 2} ${y + h - 82}, ${x + w - 10} ${y + h - 8}"/>
+<path class="ink" d="M${x + w - 10} ${y + h - 8} C${x + w - 90} ${y + h + 4}, ${x + 92} ${y + h + 3}, ${x + 6} ${y + h - 8}"/>
+<path class="ink" d="M${x + 6} ${y + h - 8} C${x - 3} ${y + h - 90}, ${x - 2} ${y + 90}, ${x + 6} ${y + 10}"/>`;
 }
 
-write('logo.svg', svg(512, 512, `
-${box(56, 64, 400, 360, 'fill-yellow')}
-<path class="ink" d="M135 335 C180 230, 260 190, 350 142"/>
-<path class="green" style="stroke-width:18;stroke-linecap:round" d="M170 306 C195 250, 235 225, 275 205"/>
-<path class="green" style="stroke-width:18;stroke-linecap:round" d="M250 220 C280 178, 316 158, 365 132"/>
-<path class="ink" d="M185 190 C145 160, 125 132, 120 98 C165 104, 196 130, 210 170 Z"/>
-<path class="ink" d="M292 162 C305 112, 335 85, 382 78 C384 126, 357 158, 315 181 Z"/>
-${text(116, 398, 'dumb-dev', 'h2')}
-${text(128, 430, 'режем лишнее', 'body')}
-`));
+function axis(x, y, w, h, opts) {
+  const yTicks = opts.yTicks.map((tick) => {
+    const yy = y + h - tick.pos * h;
+    return `${text(x - 18, yy + 8, tick.label, 'axis', 'end')}`;
+  }).join('\n');
+  const xTicks = opts.xTicks.map((tick) => {
+    const xx = x + tick.pos * w;
+    return `${text(xx, y + h + 44, tick.label, 'axis', 'middle')}`;
+  }).join('\n');
+  return `${yTicks}
+${xTicks}
+<path class="ink" d="M${x} ${y} L${x} ${y + h} L${x + w} ${y + h}"/>
+  ${rotatedText(x - 78, y + h / 2, opts.yLabel, 'axis')}
+${text(x + w / 2, y + h + 100, opts.xLabel, 'axis', 'middle')}`;
+}
 
-write('hero-sketchnote.svg', svg(1400, 820, `
-${text(395, 78, 'Metaflora Dumb Dev', 'h1')}
-${text(292, 122, 'минимализм + грубый стоп-кран для лишнего кода и токенов', 'body')}
-${box(80, 185, 330, 210, 'fill-blue')}
-${text(125, 240, 'минимализм', 'h2')}
-${text(112, 282, 'ленивый senior mode', 'body')}
-${text(112, 322, 'yagni / stdlib / native', 'body')}
-${text(112, 360, 'короткий рабочий путь', 'body')}
-${arrow(425, 290, 585, 290, 'ink')}
-${box(585, 165, 350, 250, 'fill-yellow')}
-${text(620, 225, 'metaflora-dumb-dev', 'h2')}
-${text(628, 267, 'тот же нерв', 'body')}
-${text(628, 306, 'но грубее к лишнему', 'body')}
-${text(628, 346, 'и ест пустые токены', 'body')}
-${arrow(950, 290, 1110, 290, 'ink')}
-${box(1110, 185, 230, 210, 'fill-green')}
-${text(1144, 240, 'итог', 'h2')}
-${text(1140, 282, '- меньше файлов', 'body')}
-${text(1140, 322, '- меньше deps', 'body')}
-${text(1140, 362, '- меньше токенов', 'body')}
-<path class="red" style="stroke-width:6" d="M170 565 C285 520, 420 535, 540 505 S780 470, 920 510 S1145 580, 1270 520"/>
-<path class="blue" style="stroke-width:6" d="M170 645 C310 630, 450 635, 590 610 S840 585, 1030 592 S1190 604, 1270 590"/>
-${text(155, 545, 'обычный AI: 9 файлов, 2 deps, 1400 токенов', 'body')}
-${text(155, 700, 'dumb-dev: 1 файл, 0 deps, 180 токенов', 'body')}
-${text(1115, 515, 'до', 'small')}
-${text(1115, 632, 'после', 'small')}
-<path class="ink" d="M118 725 L1295 725"/>
-<path class="ink" d="M118 725 L118 495"/>
-`));
+function plotLine(points, cls) {
+  const jittered = points.map(([x, y], i) => [x, y + (i % 2 === 0 ? -4 : 3)]);
+  const d = jittered.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
+  return `<path class="${cls}" style="stroke-width:5" d="${d}"/>`;
+}
 
-write('modes-sketchnote.svg', svg(1400, 740, `
-${text(430, 70, 'три режима, одна проблема', 'h1')}
-${text(370, 112, 'проблема: агенты слишком стараются выглядеть занятыми', 'body')}
-${box(95, 190, 340, 360, 'fill-green')}
-${text(185, 245, 'vibe', 'h1')}
-${text(135, 305, 'тихий режим', 'body')}
-${text(135, 350, 'пишет проще', 'body')}
-${text(135, 390, 'без лекции', 'body')}
-${text(135, 455, '"сделано в 8 строк"', 'body')}
-${arrow(440, 360, 525, 360, 'gray')}
-${box(530, 160, 340, 420, 'fill-yellow')}
-${text(625, 225, 'chill', 'h1')}
-${text(570, 285, 'senior-комменты', 'body')}
-${text(570, 330, 'показывает херню', 'body')}
-${text(570, 372, 'но всё равно ship', 'body')}
-${text(570, 442, '"мне кажется, мы', 'body')}
-${text(570, 480, 'страдаем херней."', 'body')}
-${arrow(875, 360, 960, 360, 'gray')}
-${box(965, 120, 340, 500, 'fill-red')}
-${text(1045, 190, 'IDGAF', 'h1')}
-${text(1005, 250, 'без церемоний', 'body')}
-${text(1005, 295, 'докажи сложность', 'body')}
-${text(1005, 340, 'или она умрёт', 'body')}
-${text(1005, 430, '"я не буду делать', 'body')}
-${text(1005, 468, 'plugin system', 'body')}
-${text(1005, 506, 'для кнопки."', 'body')}
-`));
+function star(x, y, cls) {
+  return `<path class="${cls}" style="stroke-width:3" d="M${x} ${y - 18} L${x + 6} ${y - 6} L${x + 20} ${y - 4} L${x + 10} ${y + 6} L${x + 13} ${y + 20} L${x} ${y + 13} L${x - 13} ${y + 20} L${x - 10} ${y + 6} L${x - 20} ${y - 4} L${x - 6} ${y - 6} Z"/>`;
+}
 
-write('token-burn-sketchnote.svg', svg(1400, 820, `
-${text(450, 70, 'eat these tokens', 'h1')}
-${text(345, 115, 'пустой вывод становится фастфудом. полезное выживает.', 'body')}
-<path class="ink" d="M145 690 L1260 690"/>
-<path class="ink" d="M145 690 L145 170"/>
-${text(82, 190, 'токены', 'body')}
-${text(1120, 735, 'вывод агента', 'body')}
-<path class="red" style="stroke-width:7" d="M170 220 C310 250, 410 300, 530 355 S760 470, 930 575 S1110 645, 1240 665"/>
-<path class="green" style="stroke-width:7" d="M170 585 C330 585, 500 580, 670 575 S990 570, 1240 568"/>
-${text(865, 388, 'до: буфет из эссе', 'h2')}
-${text(890, 430, 'прелюдии, пересказ промпта,', 'body')}
-${text(890, 468, 'объяснение очевидного', 'body')}
-${text(860, 618, 'после: полезный остаток', 'h2')}
-${text(890, 658, 'сделано / пропущено / почему / check', 'body')}
-${box(220, 255, 400, 220, 'fill-orange')}
-${text(260, 315, 'burger: 420 токенов', 'h2')}
-${text(260, 360, 'съедено - очевидное объяснение', 'body')}
-${text(260, 410, 'fries: 180 токенов', 'h2')}
-${text(260, 455, 'съедено - "several ways..."', 'body')}
-<circle cx="250" cy="610" r="32" class="fill-yellow"/>
-<path class="ink" d="M226 610 C238 590, 264 590, 276 610 C264 632, 238 632, 226 610"/>
-${text(300, 620, 'скорми мне токены. я верну diff.', 'h2')}
-`));
+function legend(items) {
+  const x = 135;
+  const y = 125;
+  const row = 48;
+  const h = items.length * row + 34;
+  const body = items.map((item, i) => {
+    const yy = y + 44 + i * row;
+    return `<path class="${item.cls}" style="stroke-width:4" d="M${x + 18} ${yy - 7} L${x + 62} ${yy - 7}"/>
+${text(x + 82, yy, item.label, 'axis')}`;
+  }).join('\n');
+  return `${roughRect(x, y, 350, h)}\n${body}`;
+}
 
-write('dumb-score-sketchnote.svg', svg(1400, 820, `
-${text(500, 70, 'dumb-score', 'h1')}
-${text(360, 115, 'оценка того, как сильно код пытался выглядеть умным', 'body')}
-${box(95, 170, 540, 520, 'fill-green')}
-${text(145, 230, 'плюсы за полезную тупость', 'h2')}
-${text(145, 295, '+20 удалил лишние файлы', 'body')}
-${text(145, 345, '+15 переиспользовал helper', 'body')}
-${text(145, 395, '+10 stdlib/native feature', 'body')}
-${text(145, 445, '+10 убрал зависимость', 'body')}
-${text(145, 495, '+8 сократил output tokens', 'body')}
-${text(145, 545, '+5 один tiny runnable check', 'body')}
-${box(765, 170, 540, 520, 'fill-red')}
-${text(815, 230, 'штрафы за clown architecture', 'h2')}
-${text(815, 295, '-25 dep ради одной функции', 'body')}
-${text(815, 345, '-20 абстракция с одной impl', 'body')}
-${text(815, 395, '-18 пять файлов ради if', 'body')}
-${text(815, 445, '-15 config никто не меняет', 'body')}
-${text(815, 495, '-12 future TODO без триггера', 'body')}
-${text(815, 545, '-8 снова перечитал весь repo', 'body')}
-<path class="ink" d="M642 452 C690 415, 720 415, 758 452"/>
-${text(545, 747, 'вердикт: 38/100 - код надел костюм, чтобы сходить за молоком', 'h2')}
-`));
+function lineChart(file, config) {
+  const width = 1250;
+  const height = 1250;
+  const chart = { x: 120, y: 160, w: 1000, h: 820 };
+  const xAt = (pos) => chart.x + pos * chart.w;
+  const yAt = (val) => chart.y + chart.h - val * chart.h;
+  const series = config.series.map((s, i) => {
+    const cls = colors[i % colors.length];
+    const points = s.values.map((v, idx) => [xAt(idx / (s.values.length - 1)), yAt(v)]);
+    const last = points[points.length - 1];
+    return `${plotLine(points, cls)}
+${star(last[0] + 18, last[1], cls)}
+${text(last[0] + 48, last[1] + 8, s.endLabel, 'label')}`;
+  }).join('\n');
+  const content = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
+<title>Скетчноут Metaflora Dumb Dev</title>
+<style>${css}</style>
+<rect class="bg" width="${width}" height="${height}"/>
+${text(625, 74, config.title, 'title', 'middle')}
+${legend(config.series.map((s, i) => ({ label: s.label, cls: colors[i % colors.length] })))}
+${axis(chart.x, chart.y, chart.w, chart.h, {
+  yLabel: config.yLabel,
+  xLabel: config.xLabel,
+  yTicks: config.yTicks,
+  xTicks: config.xTicks,
+})}
+${series}
+${config.footer ? text(625, 1185, config.footer, 'axis', 'middle') : ''}
+</svg>
+`;
+  write(file, content);
+}
 
-write('brutal-review-sketchnote.svg', svg(1400, 820, `
-${text(430, 70, 'brutal review', 'h1')}
-${text(270, 116, 'не "consider simplifying", а "какого хера это здесь делает?"', 'body')}
-${box(95, 170, 1210, 500, 'fill-gray')}
-${text(145, 230, 'что за херня:', 'h2')}
-${text(145, 300, '- datePicker.tsx: кастомный календарь. input type="date".', 'body')}
-${text(145, 360, '- UserFactory.ts: factory для одного класса. удалить.', 'body')}
-${text(145, 420, '- config.ts: настройка никому не нужна. захардкодить.', 'body')}
-${text(145, 480, '- package.json: lib ради formatDate. использовать Intl.', 'body')}
-${text(145, 565, 'итог: -4 файла, -1 dep, -312 loc, -900 повторных токенов', 'h2')}
-<path class="red" style="stroke-width:5" d="M1070 230 C1130 250, 1180 300, 1200 365 C1220 455, 1170 535, 1080 565"/>
-${text(1000, 625, 'грубый к мусору, полезный людям', 'body')}
-`));
+function write(file, content) {
+  fs.writeFileSync(path.join(assets, file), content, 'utf8');
+}
 
-write('shortest-path-sketchnote.svg', svg(1400, 860, `
-${text(405, 70, 'короткий путь или тупые вопросы', 'h1')}
-${text(300, 115, 'если сложность не может объясниться, она не проходит', 'body')}
-${box(95, 170, 1210, 560, 'fill-blue')}
-${text(145, 235, '1. не делать вообще', 'h2')}
-${text(145, 295, '2. переиспользовать код проекта', 'h2')}
-${text(145, 355, '3. stdlib', 'h2')}
-${text(145, 415, '4. browser / node / platform', 'h2')}
-${text(145, 475, '5. уже установленная зависимость', 'h2')}
-${text(145, 535, '6. одна функция', 'h2')}
-${text(145, 595, '7. новый код, если он выжил', 'h2')}
-<path class="ink" d="M710 230 C850 220, 1000 255, 1115 330 S1260 490, 1160 600 S895 675, 760 610"/>
-${text(775, 310, 'тупой вопрос:', 'h2')}
-${text(775, 370, '"объясни как тупому:', 'body')}
-${text(775, 410, 'зачем нам event bus,', 'body')}
-${text(775, 450, 'если событие одно?"', 'body')}
-${text(310, 785, 'это экономит code tokens, review tokens, debugging tokens и будущую поддержку', 'body')}
-`));
+write('logo.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+<title>Скетчноут Metaflora Dumb Dev</title>
+<style>${css}</style>
+<rect class="bg" width="512" height="512"/>
+${roughRect(55, 58, 402, 370)}
+<path class="green" style="stroke-width:16" d="M145 335 C190 250, 260 198, 372 132"/>
+<path class="ink" d="M185 185 C148 160, 126 130, 120 98 C165 104, 198 132, 212 170 Z"/>
+<path class="ink" d="M292 164 C310 116, 338 88, 382 80 C382 128, 354 160, 316 182 Z"/>
+${text(256, 394, 'dumb-dev', 'label', 'middle')}
+${text(256, 430, 'режет лишнее', 'axis', 'middle')}
+</svg>
+`);
 
-write('foundation-comparison.svg', svg(1400, 760, `
-${text(315, 70, 'отправная точка: минимализм. характер: Metaflora.', 'h1')}
-${box(105, 160, 540, 455, 'fill-green')}
-${text(150, 225, 'минимализм', 'h1')}
-${text(150, 295, 'ленивый senior dev mode', 'body')}
-${text(150, 345, 'YAGNI', 'body')}
-${text(150, 395, 'stdlib first', 'body')}
-${text(150, 445, 'native features', 'body')}
-${text(150, 495, 'минимальная реализация', 'body')}
-${box(755, 160, 540, 455, 'fill-yellow')}
-${text(800, 225, 'Metaflora Dumb Dev', 'h1')}
-${text(800, 295, 'тот же нерв', 'body')}
-${text(800, 345, 'brutal review', 'body')}
-${text(800, 395, 'dumb-score', 'body')}
-${text(800, 445, 'eat these tokens', 'body')}
-${text(800, 495, 'no future bullshit', 'body')}
-${arrow(650, 388, 750, 388, 'ink')}
-${text(455, 690, 'не fork claim. просто продуктовая идея вокруг того же минимализма.', 'body')}
-`));
+lineChart('hero-sketchnote.svg', {
+  title: 'Расход токенов на задачу',
+  yLabel: 'токены',
+  xLabel: 'шаги работы',
+  footer: 'dumb-dev не объясняет очевидное и не строит лишние слои',
+  yTicks: [{ label: '1200', pos: 0.9 }, { label: '800', pos: 0.6 }, { label: '400', pos: 0.3 }, { label: '0', pos: 0 }],
+  xTicks: [{ label: 'старт', pos: 0 }, { label: 'код', pos: 0.33 }, { label: 'ревью', pos: 0.66 }, { label: 'итог', pos: 1 }],
+  series: [
+    { label: 'обычный агент', endLabel: '1180', values: [0.08, 0.25, 0.45, 0.72, 0.88, 0.96] },
+    { label: 'dumb-dev', endLabel: '260', values: [0.07, 0.11, 0.14, 0.17, 0.2, 0.22] },
+    { label: 'ручной сеньор', endLabel: '420', values: [0.08, 0.15, 0.22, 0.27, 0.32, 0.36] },
+  ],
+});
 
-console.log(`wrote sketchnote assets to ${assets}`);
+lineChart('foundation-comparison.svg', {
+  title: 'Что добавляет dumb-dev',
+  yLabel: 'эффект',
+  xLabel: 'фичи',
+  footer: 'не новый фреймворк, а режим против архитектурного шума',
+  yTicks: [{ label: '100', pos: 0.9 }, { label: '50', pos: 0.45 }, { label: '0', pos: 0 }],
+  xTicks: [{ label: 'минимум', pos: 0 }, { label: 'ревью', pos: 0.33 }, { label: 'score', pos: 0.66 }, { label: 'токены', pos: 1 }],
+  series: [
+    { label: 'простота', endLabel: '92', values: [0.35, 0.55, 0.74, 0.9] },
+    { label: 'грубость к мусору', endLabel: '88', values: [0.15, 0.5, 0.78, 0.86] },
+    { label: 'экономия', endLabel: '81', values: [0.2, 0.4, 0.62, 0.8] },
+  ],
+});
+
+lineChart('modes-sketchnote.svg', {
+  title: 'Режимы строгости',
+  yLabel: 'уровень',
+  xLabel: 'режим',
+  footer: 'vibe молчит, chill объясняет, IDGAF режет без церемоний',
+  yTicks: [{ label: '100', pos: 0.9 }, { label: '50', pos: 0.5 }, { label: '0', pos: 0.1 }],
+  xTicks: [{ label: 'vibe', pos: 0 }, { label: 'chill', pos: 0.5 }, { label: 'IDGAF', pos: 1 }],
+  series: [
+    { label: 'строгость', endLabel: '95', values: [0.2, 0.55, 0.92] },
+    { label: 'терпение', endLabel: '10', values: [0.82, 0.45, 0.1] },
+    { label: 'простота', endLabel: '82', values: [0.62, 0.74, 0.82] },
+  ],
+});
+
+lineChart('dumb-score-sketchnote.svg', {
+  title: 'Оценка dumb-score',
+  yLabel: 'баллы',
+  xLabel: 'тип решения',
+  footer: 'чем больше лишних слоёв, тем ниже оценка',
+  yTicks: [{ label: '100', pos: 0.9 }, { label: '70', pos: 0.62 }, { label: '40', pos: 0.34 }, { label: '0', pos: 0 }],
+  xTicks: [{ label: 'стандарт', pos: 0 }, { label: 'хелпер', pos: 0.25 }, { label: 'слой', pos: 0.5 }, { label: 'фабрика', pos: 0.75 }, { label: 'пакет', pos: 1 }],
+  series: [
+    { label: 'хорошо', endLabel: '91', values: [0.88, 0.84, 0.72, 0.64, 0.58] },
+    { label: 'плохо', endLabel: '28', values: [0.72, 0.58, 0.45, 0.34, 0.24] },
+  ],
+});
+
+lineChart('brutal-review-sketchnote.svg', {
+  title: 'Что удаляет жёсткое ревью',
+  yLabel: 'мусор',
+  xLabel: 'находки',
+  footer: 'ревью не добавляет задачи, а показывает что выкинуть',
+  yTicks: [{ label: '900', pos: 0.9 }, { label: '500', pos: 0.5 }, { label: '0', pos: 0 }],
+  xTicks: [{ label: 'файлы', pos: 0 }, { label: 'зависимости', pos: 0.33 }, { label: 'слои', pos: 0.66 }, { label: 'токены', pos: 1 }],
+  series: [
+    { label: 'до ревью', endLabel: '920', values: [0.78, 0.82, 0.88, 0.92] },
+    { label: 'после ревью', endLabel: '180', values: [0.42, 0.3, 0.22, 0.16] },
+  ],
+});
+
+lineChart('shortest-path-sketchnote.svg', {
+  title: 'Самый короткий путь',
+  yLabel: 'стоимость',
+  xLabel: 'выбор',
+  footer: 'сначала ищем готовое, только потом пишем новое',
+  yTicks: [{ label: '100', pos: 0.9 }, { label: '50', pos: 0.5 }, { label: '0', pos: 0.1 }],
+  xTicks: [{ label: 'ничего', pos: 0 }, { label: 'проект', pos: 0.25 }, { label: 'стандарт', pos: 0.5 }, { label: 'функция', pos: 0.75 }, { label: 'новое', pos: 1 }],
+  series: [
+    { label: 'сразу новое', endLabel: '95', values: [0.22, 0.35, 0.52, 0.72, 0.92] },
+    { label: 'через лестницу', endLabel: '24', values: [0.18, 0.2, 0.22, 0.23, 0.24] },
+  ],
+});
+
+lineChart('token-burn-sketchnote.svg', {
+  title: 'Съедаем токены',
+  yLabel: 'вывод',
+  xLabel: 'ответ агента',
+  footer: 'съедаем прелюдии, пересказ задачи и очевидные объяснения',
+  yTicks: [{ label: '900', pos: 0.9 }, { label: '500', pos: 0.5 }, { label: '100', pos: 0.1 }],
+  xTicks: [{ label: 'план', pos: 0 }, { label: 'эссе', pos: 0.33 }, { label: 'код', pos: 0.66 }, { label: 'итог', pos: 1 }],
+  series: [
+    { label: 'без режима', endLabel: '860', values: [0.35, 0.62, 0.78, 0.86] },
+    { label: 'dumb-dev', endLabel: '120', values: [0.16, 0.14, 0.13, 0.12] },
+  ],
+});
+
+console.log(`wrote star-history style assets to ${assets}`);
