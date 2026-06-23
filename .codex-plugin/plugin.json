@@ -1,0 +1,30 @@
+{
+  "name": "metaflora-dumb-dev",
+  "version": "0.1.0",
+  "description": "rude anti-overengineering mode for coding agents: shortest path, brutal review, dumb-score, and token burn reduction.",
+  "author": {
+    "name": "Metaflora"
+  },
+  "homepage": "https://github.com/metaflora/metaflora-dumb-dev",
+  "repository": "https://github.com/metaflora/metaflora-dumb-dev",
+  "license": "MIT",
+  "keywords": ["yagni", "token-savings", "code-review", "anti-overengineering"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Metaflora Dumb Dev",
+    "shortDescription": "anti-overengineering mode with a mouth",
+    "longDescription": "Metaflora Dumb Dev keeps agents from wasting code and tokens: vibe/chill/IDGAF modes, brutal review, shortest-path-first decisions, dumb-score, and eat-these-tokens summaries.",
+    "developerName": "Metaflora",
+    "category": "Productivity",
+    "capabilities": ["Instructions", "Lifecycle hooks", "Token reduction"],
+    "defaultPrompt": [
+      "turn on metaflora-dumb-dev chill mode.",
+      "review this diff brutally for overengineering.",
+      "eat these tokens and return only the useful parts."
+    ],
+    "brandColor": "#111111",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  },
+  "mcpServers": "./.mcp.json"
+}

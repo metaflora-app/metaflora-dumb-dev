@@ -1,0 +1,3 @@
+description = "score a diff for useful simplicity"
+prompt = "calculate dumb-score for the current diff or proposal. reward deletion, reuse, stdlib/native, dependency removal, token reduction, and one tiny check. penalize one-use abstractions, dependencies for one function, configs nobody changes, and repeated context scans."
+

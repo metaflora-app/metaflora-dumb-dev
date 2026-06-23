@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img">
+<title>Metaflora Dumb Dev sketchnote</title>
+<style>
+  .bg{fill:#fffdf8}
+  .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .dash{stroke-dasharray:8 8}
+  .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
+  .h1{font-size:48px;font-weight:800}
+  .h2{font-size:30px;font-weight:800}
+  .body{font-size:22px}
+  .small{font-size:17px}
+  .tiny{font-size:14px}
+  .red{stroke:#e23b3b;fill:none}
+  .blue{stroke:#2676d8;fill:none}
+  .green{stroke:#2aa84a;fill:none}
+  .orange{stroke:#f28c28;fill:none}
+  .purple{stroke:#8e44ad;fill:none}
+  .pink{stroke:#e56aa0;fill:none}
+  .gray{stroke:#747474;fill:none}
+  .fill-red{fill:#ffe0e0}
+  .fill-blue{fill:#e5f0ff}
+  .fill-green{fill:#e6f7df}
+  .fill-orange{fill:#fff0d9}
+  .fill-yellow{fill:#fff6bf}
+  .fill-gray{fill:#f1f1f1}
+</style>
+<rect class="bg" x="0" y="0" width="1400" height="860"/>
+
+<text class="txt h1" x="405" y="70">shortest path or play dumb</text>
+<text class="txt body" x="315" y="115">if complexity cannot explain itself, it does not get merged</text>
+<rect class="fill-blue" x="95" y="170" width="1210" height="560" rx="18"/>
+<path class="ink" d="M98 178 C150 166, 1240 172, 1300 177"/>
+<path class="ink" d="M1301 177 C1310 245, 1307 676, 1297 724"/>
+<path class="ink" d="M1297 724 C1230 736, 175 734, 101 726"/>
+<path class="ink" d="M101 726 C91 666, 93 245, 98 178"/>
+<text class="txt h2" x="145" y="235">1. do nothing</text>
+<text class="txt h2" x="145" y="295">2. reuse repo code</text>
+<text class="txt h2" x="145" y="355">3. stdlib</text>
+<text class="txt h2" x="145" y="415">4. browser / node / platform</text>
+<text class="txt h2" x="145" y="475">5. installed dependency</text>
+<text class="txt h2" x="145" y="535">6. one function</text>
+<text class="txt h2" x="145" y="595">7. new code, if it survived the walk</text>
+<path class="ink" d="M710 230 C850 220, 1000 255, 1115 330 S1260 490, 1160 600 S895 675, 760 610"/>
+<text class="txt h2" x="775" y="310">play dumb question:</text>
+<text class="txt body" x="775" y="370">&quot;объясни как тупому:</text>
+<text class="txt body" x="775" y="410">зачем нам event bus,</text>
+<text class="txt body" x="775" y="450">если событие одно?&quot;</text>
+<text class="txt body" x="370" y="785">this saves code tokens, review tokens, debugging tokens, and future maintenance tokens</text>
+
+</svg>

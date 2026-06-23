@@ -1,0 +1,3 @@
+description = "compress verbose agent output"
+prompt = "eat these tokens. remove preambles, restated prompts, obvious explanations, generic disclaimers, and fake trade-off essays. return only useful changed/skipped/why/check items plus a small fast-food token burn tally."
+

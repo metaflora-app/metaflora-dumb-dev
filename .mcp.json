@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "metaflora-dumb-dev": {
+      "command": "node",
+      "args": ["./metaflora-mcp/index.js"]
+    }
+  }
+}

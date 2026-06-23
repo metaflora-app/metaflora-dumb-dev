@@ -1,0 +1,3 @@
+description = "whole-repo audit for overengineering and token waste"
+prompt = "run dumb-audit on this repo. rank the biggest cuts first: duplicate helpers, fake abstractions, avoidable dependencies, verbose instructions, repeated workflow surfaces, and recurring token waste. do not apply fixes unless asked."
+

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<title>Metaflora Dumb Dev sketchnote</title>
+<style>
+  .bg{fill:#fffdf8}
+  .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .dash{stroke-dasharray:8 8}
+  .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
+  .h1{font-size:48px;font-weight:800}
+  .h2{font-size:30px;font-weight:800}
+  .body{font-size:22px}
+  .small{font-size:17px}
+  .tiny{font-size:14px}
+  .red{stroke:#e23b3b;fill:none}
+  .blue{stroke:#2676d8;fill:none}
+  .green{stroke:#2aa84a;fill:none}
+  .orange{stroke:#f28c28;fill:none}
+  .purple{stroke:#8e44ad;fill:none}
+  .pink{stroke:#e56aa0;fill:none}
+  .gray{stroke:#747474;fill:none}
+  .fill-red{fill:#ffe0e0}
+  .fill-blue{fill:#e5f0ff}
+  .fill-green{fill:#e6f7df}
+  .fill-orange{fill:#fff0d9}
+  .fill-yellow{fill:#fff6bf}
+  .fill-gray{fill:#f1f1f1}
+</style>
+<rect class="bg" x="0" y="0" width="1400" height="820"/>
+
+<text class="txt h1" x="450" y="70">eat these tokens</text>
+<text class="txt body" x="330" y="115">wasted output becomes fast food. useful output survives.</text>
+<path class="ink" d="M145 690 L1260 690"/>
+<path class="ink" d="M145 690 L145 170"/>
+<text class="txt body" x="82" y="190">tokens</text>
+<text class="txt body" x="1120" y="735">agent output</text>
+<path class="red" style="stroke-width:7" d="M170 220 C310 250, 410 300, 530 355 S760 470, 930 575 S1110 645, 1240 665"/>
+<path class="green" style="stroke-width:7" d="M170 585 C330 585, 500 580, 670 575 S990 570, 1240 568"/>
+<text class="txt h2" x="865" y="388">before: essay buffet</text>
+<text class="txt body" x="890" y="430">preambles, restating prompt,</text>
+<text class="txt body" x="890" y="468">obvious code narration</text>
+<text class="txt h2" x="860" y="618">after: useful tray</text>
+<text class="txt body" x="890" y="658">done / skipped / why / check</text>
+<rect class="fill-orange" x="220" y="255" width="400" height="220" rx="18"/>
+<path class="ink" d="M223 263 C275 251, 555 257, 615 262"/>
+<path class="ink" d="M616 262 C625 330, 622 421, 612 469"/>
+<path class="ink" d="M612 469 C545 481, 300 479, 226 471"/>
+<path class="ink" d="M226 471 C216 411, 218 330, 223 263"/>
+<text class="txt h2" x="260" y="315">burger: 420 tokens</text>
+<text class="txt body" x="260" y="360">eaten - obvious explanation</text>
+<text class="txt h2" x="260" y="410">fries: 180 tokens</text>
+<text class="txt body" x="260" y="455">eaten - &quot;several ways...&quot;</text>
+<circle cx="250" cy="610" r="32" class="fill-yellow"/>
+<path class="ink" d="M226 610 C238 590, 264 590, 276 610 C264 632, 238 632, 226 610"/>
+<text class="txt h2" x="300" y="620">feed me your tokens. i return a diff.</text>
+
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<title>Metaflora Dumb Dev sketchnote</title>
+<style>
+  .bg{fill:#fffdf8}
+  .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .dash{stroke-dasharray:8 8}
+  .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
+  .h1{font-size:48px;font-weight:800}
+  .h2{font-size:30px;font-weight:800}
+  .body{font-size:22px}
+  .small{font-size:17px}
+  .tiny{font-size:14px}
+  .red{stroke:#e23b3b;fill:none}
+  .blue{stroke:#2676d8;fill:none}
+  .green{stroke:#2aa84a;fill:none}
+  .orange{stroke:#f28c28;fill:none}
+  .purple{stroke:#8e44ad;fill:none}
+  .pink{stroke:#e56aa0;fill:none}
+  .gray{stroke:#747474;fill:none}
+  .fill-red{fill:#ffe0e0}
+  .fill-blue{fill:#e5f0ff}
+  .fill-green{fill:#e6f7df}
+  .fill-orange{fill:#fff0d9}
+  .fill-yellow{fill:#fff6bf}
+  .fill-gray{fill:#f1f1f1}
+</style>
+<rect class="bg" x="0" y="0" width="1400" height="820"/>
+
+<text class="txt h1" x="430" y="70">brutal review</text>
+<text class="txt body" x="312" y="116">not &quot;consider simplifying&quot;. more like &quot;why the hell is this here?&quot;</text>
+<rect class="fill-gray" x="95" y="170" width="1210" height="500" rx="18"/>
+<path class="ink" d="M98 178 C150 166, 1240 172, 1300 177"/>
+<path class="ink" d="M1301 177 C1310 245, 1307 616, 1297 664"/>
+<path class="ink" d="M1297 664 C1230 676, 175 674, 101 666"/>
+<path class="ink" d="M101 666 C91 606, 93 245, 98 178"/>
+<text class="txt h2" x="145" y="230">что за херня:</text>
+<text class="txt body" x="145" y="300">- datePicker.tsx: custom calendar. use input type=&quot;date&quot;.</text>
+<text class="txt body" x="145" y="360">- UserFactory.ts: factory for one class. delete.</text>
+<text class="txt body" x="145" y="420">- config.ts: setting nobody changes. hardcode it.</text>
+<text class="txt body" x="145" y="480">- package.json: lib for formatDate. use Intl.</text>
+<text class="txt h2" x="145" y="565">итог: -4 files, -1 dep, -312 loc, -900 recurring tokens</text>
+<path class="red" style="stroke-width:5" d="M1070 230 C1130 250, 1180 300, 1200 365 C1220 455, 1170 535, 1080 565"/>
+<text class="txt body" x="1000" y="625">rude to waste, useful to humans</text>
+
+</svg>

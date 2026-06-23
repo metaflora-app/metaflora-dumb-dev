@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<title>Metaflora Dumb Dev sketchnote</title>
+<style>
+  .bg{fill:#fffdf8}
+  .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .thin{stroke:#111;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .dash{stroke-dasharray:8 8}
+  .txt{font-family:"Comic Sans MS","Bradley Hand","Marker Felt",system-ui,sans-serif;fill:#111}
+  .h1{font-size:48px;font-weight:800}
+  .h2{font-size:30px;font-weight:800}
+  .body{font-size:22px}
+  .small{font-size:17px}
+  .tiny{font-size:14px}
+  .red{stroke:#e23b3b;fill:none}
+  .blue{stroke:#2676d8;fill:none}
+  .green{stroke:#2aa84a;fill:none}
+  .orange{stroke:#f28c28;fill:none}
+  .purple{stroke:#8e44ad;fill:none}
+  .pink{stroke:#e56aa0;fill:none}
+  .gray{stroke:#747474;fill:none}
+  .fill-red{fill:#ffe0e0}
+  .fill-blue{fill:#e5f0ff}
+  .fill-green{fill:#e6f7df}
+  .fill-orange{fill:#fff0d9}
+  .fill-yellow{fill:#fff6bf}
+  .fill-gray{fill:#f1f1f1}
+</style>
+<rect class="bg" x="0" y="0" width="1400" height="820"/>
+
+<text class="txt h1" x="500" y="70">dumb-score</text>
+<text class="txt body" x="395" y="115">a score for how hard the code tried to look smart</text>
+<rect class="fill-green" x="95" y="170" width="540" height="520" rx="18"/>
+<path class="ink" d="M98 178 C150 166, 570 172, 630 177"/>
+<path class="ink" d="M631 177 C640 245, 637 636, 627 684"/>
+<path class="ink" d="M627 684 C560 696, 175 694, 101 686"/>
+<path class="ink" d="M101 686 C91 626, 93 245, 98 178"/>
+<text class="txt h2" x="145" y="230">points for useful stupidity</text>
+<text class="txt body" x="145" y="295">+20 deleted useless files</text>
+<text class="txt body" x="145" y="345">+15 reused existing helper</text>
+<text class="txt body" x="145" y="395">+10 stdlib/native feature</text>
+<text class="txt body" x="145" y="445">+10 removed dependency</text>
+<text class="txt body" x="145" y="495">+8 reduced output tokens</text>
+<text class="txt body" x="145" y="545">+5 one tiny runnable check</text>
+<rect class="fill-red" x="765" y="170" width="540" height="520" rx="18"/>
+<path class="ink" d="M768 178 C820 166, 1240 172, 1300 177"/>
+<path class="ink" d="M1301 177 C1310 245, 1307 636, 1297 684"/>
+<path class="ink" d="M1297 684 C1230 696, 845 694, 771 686"/>
+<path class="ink" d="M771 686 C761 626, 763 245, 768 178"/>
+<text class="txt h2" x="815" y="230">penalties for clown architecture</text>
+<text class="txt body" x="815" y="295">-25 dependency for one function</text>
+<text class="txt body" x="815" y="345">-20 abstraction with one impl</text>
+<text class="txt body" x="815" y="395">-18 five files for one if</text>
+<text class="txt body" x="815" y="445">-15 config nobody changes</text>
+<text class="txt body" x="815" y="495">-12 future TODO with no trigger</text>
+<text class="txt body" x="815" y="545">-8 re-read the whole repo again</text>
+<path class="ink" d="M642 452 C690 415, 720 415, 758 452"/>
+<text class="txt h2" x="592" y="747">verdict example: 38/100 - code is wearing a suit to buy milk</text>
+
+</svg>

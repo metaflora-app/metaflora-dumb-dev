@@ -1,0 +1,9 @@
+{
+  "name": "metaflora-dumb-dev",
+  "version": "0.1.0",
+  "description": "rude anti-overengineering mode for coding agents: shortest path, brutal review, dumb-score, and token burn reduction.",
+  "author": {
+    "name": "Metaflora"
+  },
+  "hooks": "./hooks/metaflora-dumb-dev-hooks.json"
+}

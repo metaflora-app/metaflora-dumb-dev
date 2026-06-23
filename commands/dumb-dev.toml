@@ -1,0 +1,3 @@
+description = "switch Metaflora Dumb Dev mode (vibe/chill/IDGAF/off)"
+prompt = "switch to metaflora-dumb-dev {{args}} mode. if no mode is given, use chill. follow shortest-path-first: do nothing, reuse repo code, stdlib, native platform, installed dependency, one function, then new code. keep output short. in chill and IDGAF, call out overengineering bluntly."
+

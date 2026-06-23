@@ -1,0 +1,3 @@
+description = "reject code for imaginary future requirements"
+prompt = "apply no-future-bullshit. identify which proposed code is only for imaginary future requirements, name the smallest current version, and state the exact trigger that would justify revisiting complexity later."
+
