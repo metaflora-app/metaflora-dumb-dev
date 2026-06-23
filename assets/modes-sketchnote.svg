@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="740" viewBox="0 0 1400 740" role="img">
-<title>Metaflora Dumb Dev sketchnote</title>
+<title>Скетчноут Metaflora Dumb Dev</title>
 <style>
   .bg{fill:#fffdf8}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -27,18 +27,18 @@
 </style>
 <rect class="bg" x="0" y="0" width="1400" height="740"/>
 
-<text class="txt h1" x="430" y="70">three modes, one problem</text>
-<text class="txt body" x="430" y="112">the problem: agents keep trying to look employed</text>
+<text class="txt h1" x="430" y="70">три режима, одна проблема</text>
+<text class="txt body" x="370" y="112">проблема: агенты слишком стараются выглядеть занятыми</text>
 <rect class="fill-green" x="95" y="190" width="340" height="360" rx="18"/>
 <path class="ink" d="M98 198 C150 186, 370 192, 430 197"/>
 <path class="ink" d="M431 197 C440 265, 437 496, 427 544"/>
 <path class="ink" d="M427 544 C360 556, 175 554, 101 546"/>
 <path class="ink" d="M101 546 C91 486, 93 265, 98 198"/>
 <text class="txt h1" x="185" y="245">vibe</text>
-<text class="txt body" x="135" y="305">quiet mode</text>
-<text class="txt body" x="135" y="350">writes simpler code</text>
-<text class="txt body" x="135" y="390">no lecture</text>
-<text class="txt body" x="135" y="455">&quot;done in 8 lines.&quot;</text>
+<text class="txt body" x="135" y="305">тихий режим</text>
+<text class="txt body" x="135" y="350">пишет проще</text>
+<text class="txt body" x="135" y="390">без лекции</text>
+<text class="txt body" x="135" y="455">&quot;сделано в 8 строк&quot;</text>
 <path class="gray" d="M440 360 C469.75 335, 495.25 385, 525 360"/>
 <path class="gray" d="M525 360 L509.8020973409637 369.64488230962195"/>
 <path class="gray" d="M525 360 L509.8020973409637 350.35511769037805"/>
@@ -48,9 +48,9 @@
 <path class="ink" d="M862 574 C795 586, 610 584, 536 576"/>
 <path class="ink" d="M536 576 C526 516, 528 235, 533 168"/>
 <text class="txt h1" x="625" y="225">chill</text>
-<text class="txt body" x="570" y="285">senior comments</text>
-<text class="txt body" x="570" y="330">points at bullshit</text>
-<text class="txt body" x="570" y="372">still ships</text>
+<text class="txt body" x="570" y="285">senior-комменты</text>
+<text class="txt body" x="570" y="330">показывает херню</text>
+<text class="txt body" x="570" y="372">но всё равно ship</text>
 <text class="txt body" x="570" y="442">&quot;мне кажется, мы</text>
 <text class="txt body" x="570" y="480">страдаем херней.&quot;</text>
 <path class="gray" d="M875 360 C904.75 335, 930.25 385, 960 360"/>
@@ -62,9 +62,9 @@
 <path class="ink" d="M1297 614 C1230 626, 1045 624, 971 616"/>
 <path class="ink" d="M971 616 C961 556, 963 195, 968 128"/>
 <text class="txt h1" x="1045" y="190">IDGAF</text>
-<text class="txt body" x="1005" y="250">no ceremony</text>
-<text class="txt body" x="1005" y="295">prove complexity</text>
-<text class="txt body" x="1005" y="340">or it dies</text>
+<text class="txt body" x="1005" y="250">без церемоний</text>
+<text class="txt body" x="1005" y="295">докажи сложность</text>
+<text class="txt body" x="1005" y="340">или она умрёт</text>
 <text class="txt body" x="1005" y="430">&quot;я не буду делать</text>
 <text class="txt body" x="1005" y="468">plugin system</text>
 <text class="txt body" x="1005" y="506">для кнопки.&quot;</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img">
-<title>Metaflora Dumb Dev sketchnote</title>
+<title>Скетчноут Metaflora Dumb Dev</title>
 <style>
   .bg{fill:#fffdf8}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -27,25 +27,25 @@
 </style>
 <rect class="bg" x="0" y="0" width="1400" height="760"/>
 
-<text class="txt h1" x="375" y="70">foundation: Ponytail. attitude: Metaflora.</text>
+<text class="txt h1" x="315" y="70">отправная точка: минимализм. характер: Metaflora.</text>
 <rect class="fill-green" x="105" y="160" width="540" height="455" rx="18"/>
 <path class="ink" d="M108 168 C160 156, 580 162, 640 167"/>
 <path class="ink" d="M641 167 C650 235, 647 561, 637 609"/>
 <path class="ink" d="M637 609 C570 621, 185 619, 111 611"/>
 <path class="ink" d="M111 611 C101 551, 103 235, 108 168"/>
-<text class="txt h1" x="150" y="225">Ponytail</text>
-<text class="txt body" x="150" y="295">lazy senior dev mode</text>
+<text class="txt h1" x="150" y="225">минимализм</text>
+<text class="txt body" x="150" y="295">ленивый senior dev mode</text>
 <text class="txt body" x="150" y="345">YAGNI</text>
 <text class="txt body" x="150" y="395">stdlib first</text>
 <text class="txt body" x="150" y="445">native features</text>
-<text class="txt body" x="150" y="495">smallest correct implementation</text>
+<text class="txt body" x="150" y="495">минимальная реализация</text>
 <rect class="fill-yellow" x="755" y="160" width="540" height="455" rx="18"/>
 <path class="ink" d="M758 168 C810 156, 1230 162, 1290 167"/>
 <path class="ink" d="M1291 167 C1300 235, 1297 561, 1287 609"/>
 <path class="ink" d="M1287 609 C1220 621, 835 619, 761 611"/>
 <path class="ink" d="M761 611 C751 551, 753 235, 758 168"/>
 <text class="txt h1" x="800" y="225">Metaflora Dumb Dev</text>
-<text class="txt body" x="800" y="295">same core</text>
+<text class="txt body" x="800" y="295">тот же нерв</text>
 <text class="txt body" x="800" y="345">brutal review</text>
 <text class="txt body" x="800" y="395">dumb-score</text>
 <text class="txt body" x="800" y="445">eat these tokens</text>
@@ -53,6 +53,6 @@
 <path class="ink" d="M650 388 C685 363, 715 413, 750 388"/>
 <path class="ink" d="M750 388 L734.8020973409638 397.64488230962195"/>
 <path class="ink" d="M750 388 L734.8020973409638 378.35511769037805"/>
-<text class="txt body" x="545" y="690">not a fork claim. a product idea built on the same minimalism pattern.</text>
+<text class="txt body" x="455" y="690">не fork claim. просто продуктовая идея вокруг того же минимализма.</text>
 
 </svg>

@@ -1,495 +1,136 @@
 # Metaflora Dumb Dev
 
-> ai coding mode for when the agent starts building a cathedral for a button.
+> режим для AI-разработчика, который не даёт модели строить собор там, где нужна табуретка.
 
-![hero sketchnote](assets/hero-sketchnote.svg)
+![скетчноут: Metaflora Dumb Dev](assets/hero-sketchnote.svg)
 
-**Metaflora Dumb Dev** is a rude anti-overengineering plugin for coding agents.
+**Metaflora Dumb Dev** — это грубоватый, но полезный режим для coding agents. Он заставляет агента выбирать самый короткий рабочий путь, не тащить лишние библиотеки, не плодить абстракции “на будущее” и не сжигать токены на объяснения, которые никто не просил.
 
-it tells the agent to stop wasting code, stop wasting dependencies, and stop
-feeding the model tokens like fast food.
+Идея родилась после взгляда на [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): там агенту дают поведение ленивого senior dev, который выбирает YAGNI, standard library и минимальную реализацию. **Metaflora Dumb Dev** берёт этот минималистичный фундамент и делает из него более злой, мемный и токен-экономный режим. Дальше это уже отдельный продукт: с режимами `vibe`, `chill`, `IDGAF`, с brutal review, с `dumb-score` и режимом `eat-these-tokens`.
 
-the foundation was taken from the brilliant idea behind
-[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail):
-make the agent behave like a lazy senior developer and prefer YAGNI, stdlib,
-native platform features, and the smallest correct implementation.
+![скетчноут: отправная точка и отличие](assets/foundation-comparison.svg)
 
-this repo takes that foundation and pushes it into a different direction:
+## Что это такое
 
-- less polite
-- more memeable
-- more explicit about token burn
-- stronger review mode
-- scoring for overengineering
-- sketchnote-first docs
-- a mode that literally eats wasted tokens
+Это не фреймворк и не ещё одна “система агентов”. Это слой поведения для AI-кодера. Он нужен в тот момент, когда модель вместо маленького исправления начинает генерировать архитектуру, провайдеры, адаптеры, фабрики, конфиги и длинный доклад о том, почему всё это “масштабируемо”.
 
-![foundation comparison](assets/foundation-comparison.svg)
+Главная мысль простая: если код можно не писать, его не надо писать. Если в проекте уже есть нужный helper, его надо использовать. Если язык, браузер или Node уже умеют делать нужную вещь, не надо ставить пакет. Если задача закрывается одной функцией, не надо заводить директорию с пятью файлами.
 
-## what this is
+Metaflora Dumb Dev не пропагандирует халтуру. Он не режет безопасность, валидацию, auth, accessibility и тесты, которые реально защищают поведение. Он режет другое: кодовую тревожность, “на всякий случай”, интерфейсы с одной реализацией, фабрики для одного объекта и многостраничные ответы после изменения в три строки.
 
-this is not a framework.
+## Зачем это нужно
 
-this is not another agent orchestra.
+AI-агенты часто переусложняют не потому, что они тупые, а потому что они хотят выглядеть полезными. Им проще написать много: больше файлов, больше слоёв, больше пояснений, больше “вариантов подхода”. В интерфейсе это выглядит как работа. В репозитории это превращается в мусор, который потом надо читать, чинить, ревьюить и снова скармливать модели в контекст.
 
-this is not a productivity religion with 19 layers and a `ManagerFactory`.
+Metaflora Dumb Dev делает обратное. Он постоянно спрашивает: “что здесь реально надо сделать?” Если ответ — “добавить фильтр”, он не должен родить state manager, custom hook, provider и отдельный config. Он должен найти место, где уже есть данные, и написать фильтр.
 
-this is a set of instructions, skills, commands, hooks, visuals, and MCP prompt
-surface that teach a coding agent to ask:
+Самое важное: экономия здесь не только в строках кода. Меньше кода означает меньше контекста в будущих задачах, меньше токенов на ревью, меньше токенов на отладку и меньше шансов, что следующая модель утонет в архитектуре, которую предыдущая придумала от скуки.
 
-> "какого хера мы делаем это сложнее, чем надо?"
+## Режимы
 
-the goal is simple:
+![скетчноут: режимы](assets/modes-sketchnote.svg)
 
-1. write less code
-2. add fewer dependencies
-3. avoid fake architecture
-4. keep output short
-5. reduce recurring token spend
-6. still keep safety, validation, tests, and correctness
+В `vibe` агент просто пишет проще. Без лекции, без срача, без “давайте рассмотрим trade-offs”. Он делает короткий рабочий вариант и спокойно сообщает, что не стал добавлять лишнюю обвязку. Это режим для случаев, когда тебе нужен результат, а не разнос.
 
-## what problem it solves
+В `chill` агент уже начинает говорить как senior, которому слегка надоело. Он всё ещё помогает, но не делает вид, что фабрика для одного класса — это нормальная инженерия. Комментарий в этом режиме звучит примерно так: “мне кажется, мы страдаем херней: тут одна функция, а кода как под платформу.”
 
-ai agents are very good at sounding useful while generating too much:
+`IDGAF` — режим без дипломатии. Если задача мутная, агент делает минимальный рабочий вариант и требует доказать необходимость сложности. Он может прямо сказать: “я не буду строить plugin system для одной кнопки. вот 6 строк, они закрывают задачу. хочешь сложнее — покажи второго пользователя этой абстракции.”
 
-- 6 files for one checkbox
-- provider/context/hook combo for one state variable
-- dependency for a function the browser already has
-- "future-proof" config nobody changes
-- factory with one product
-- interface with one implementation
-- long explanation after a 3-line change
-- repeated scans of the same project every turn
+## Семь фичей
 
-Metaflora Dumb Dev exists to stop that.
+Первая фича — сами режимы `vibe`, `chill` и `IDGAF`. Это не уровни “качества”, а уровни терпимости к overengineering. `vibe` молча упрощает, `chill` объясняет, где началась ерунда, а `IDGAF` не пропускает сложность без доказательств.
 
-it does not say "be lazy" as an excuse to be sloppy.
+Вторая фича — **senior comments**. Обычный линтер пишет “consider simplifying this abstraction”. Metaflora Dumb Dev пишет человечески: “зачем тут прослойка, если она просто зовёт другую прослойку?” или “это не масштабируемость, это тревожность.” Эти комментарии должны быть грубыми по форме, но точными по делу. Они не нападают на человека, они нападают на бесполезную сложность.
 
-it says:
+Третья фича — **dumb-score**. Это оценка того, насколько diff пытался выглядеть умнее, чем нужно. Если агент удалил лишние файлы, переиспользовал helper из проекта, взял `Intl` вместо новой зависимости и оставил маленький runnable check, score растёт. Если он добавил библиотеку ради одной функции, интерфейс с одной реализацией, config, который никто не меняет, или пять файлов ради одного `if`, score падает.
 
-> "ship the smallest thing that is correct. if you want complexity, prove it."
+![скетчноут: dumb-score](assets/dumb-score-sketchnote.svg)
 
-## the seven features
+Четвёртая фича — **brutal review**. Это ревью не добавляет ещё больше советов. Оно показывает, что можно удалить. Хороший вывод выглядит не как корпоративная вата, а как короткий список преступлений против простоты: кастомный date picker заменить на `input type="date"`, фабрику для одного класса удалить, зависимость ради форматирования даты заменить на `Intl`.
 
-![modes sketchnote](assets/modes-sketchnote.svg)
+![скетчноут: brutal review](assets/brutal-review-sketchnote.svg)
 
-### 1. modes: `vibe`, `chill`, `IDGAF`
+Пятая фича — **shortest path or play dumb**. Агент сначала проверяет, можно ли не делать задачу вообще, потом ищет готовое в проекте, потом смотрит standard library, потом возможности браузера или Node, потом уже установленные зависимости, и только после этого пишет новый код. Если пользователь или другая модель выбирает сложный путь, агент “притворяется тупым” и задаёт простой вопрос: “объясни как тупому, зачем нам event bus, если событие одно?”
 
-Metaflora Dumb Dev has three useful modes.
+![скетчноут: самый короткий путь](assets/shortest-path-sketchnote.svg)
 
-#### `vibe`
+Шестая фича — **eat these tokens**. Это режим, где агент буквально “съедает” бесполезный текст. Все прелюдии, пересказ задачи, очевидные объяснения, “there are several ways to approach this” и длинные summary после маленького diff превращаются в условный фастфуд и исчезают. На выходе остаётся только то, что нужно: что сделано, что не стали делать, почему и чем проверили.
 
-quiet mode.
+![скетчноут: eat these tokens](assets/token-burn-sketchnote.svg)
 
-the agent just writes the simple thing.
+Седьмая фича — **no future bullshit**. Агент не пишет код для воображаемых требований. Если сейчас один провайдер, не нужен registry. Если один формат, не нужен plugin interface. Если один запрос, не нужна repository factory. Будущие требования не платят за сегодняшнюю сложность. Когда появится второй реальный use case, тогда и будет повод усложнять.
 
-example:
+## Как работает dumb-score
 
-```txt
-done: replaced the wrapper class with one function
-skipped: no service layer
-why: there is one caller
-```
+`dumb-score` нужен не для красоты. Он превращает ощущение “код раздулся” в понятный сигнал. Стартовая оценка — условные 70 из 100. Дальше агент начисляет плюсы за удаление мусора, переиспользование существующего кода, standard library, native API, удаление зависимости и сокращение токенов. Минусы прилетают за зависимости ради одной функции, абстракции с одной реализацией, конфиги без пользователей, TODO без триггера и повторное чтение половины проекта без причины.
 
-use it when you want fewer lines but not a fight.
-
-#### `chill`
-
-the default mode.
-
-the agent writes the simple thing and adds senior comments when the code starts
-smelling like a LinkedIn architecture post.
-
-example:
-
-```txt
-мне кажется, мы страдаем херней: тут один use case, а кода как под платформу.
-```
-
-use it when you want honest but still usable feedback.
-
-#### `IDGAF`
-
-the brutal mode.
-
-the agent stops being diplomatic.
-
-example:
-
-```txt
-я не буду строить plugin system для одной кнопки.
-вот 6 строк, они закрывают задачу.
-хочешь сложнее - докажи второго пользователя этой абстракции.
-```
-
-use it when the agent keeps trying to look smart.
-
----
-
-### 2. senior abuse comments
-
-normal linters say:
-
-```txt
-consider reducing complexity.
-```
-
-Metaflora Dumb Dev says:
-
-```txt
-зачем тут эта прослойка, если она просто зовет другую прослойку?
-```
-
-sample comments:
-
-- `каким хером тут появился factory для одного объекта?`
-- `это не масштабируемость, это тревожность.`
-- `браузер это уже умеет. хватит косплеить framework author.`
-- `ты не проектируешь систему, ты украшаешь TODO.`
-- `у нас один caller. кого мы обманываем?`
-
-important: the abuse is aimed at useless complexity, not the human.
-
----
-
-### 3. dumb-score
-
-![dumb-score sketchnote](assets/dumb-score-sketchnote.svg)
-
-`dumb-score` scores how badly the diff tried to look smart.
-
-it rewards boring correct code:
-
-- deleting useless files
-- using existing repo helpers
-- using stdlib/native APIs
-- removing dependencies
-- reducing output tokens
-- leaving one tiny runnable check
-
-it penalizes fake architecture:
-
-- dependency for one function
-- abstraction with one implementation
-- five files for one `if`
-- config nobody changes
-- future TODO with no trigger
-- re-reading huge context instead of using a project map
-
-example:
+Пример вывода:
 
 ```txt
 dumb-score: 38/100
 
-- new dependency for one function: -25
-- interface with one implementation: -20
-- 5 files for one if: -18
-+ removed 140 lines: +20
-+ used Intl instead of package: +10
+- новая зависимость ради одной функции: -25
+- интерфейс с одной реализацией: -20
+- пять файлов ради одного if: -18
++ удалено 140 строк: +20
++ использован Intl вместо пакета: +10
 
-verdict: code is wearing a suit to buy milk.
+вердикт: код надел костюм, чтобы сходить за молоком.
 ```
 
-the "learning" part is intentionally simple:
+“Обучение” здесь специально простое. Это не магия и не обещание ML. Агент должен помнить карту проекта: где лежит API client, где date utils, где validation, где UI components. Если в проекте уже есть подходящий helper, повторное изобретение такого же helper получает больший штраф.
 
-if the repo already has a helper, component, command, or pattern, the agent
-should remember it and score reuse higher next time.
+## Как работает brutal review
 
-if it writes a duplicate helper anyway, it gets slapped harder.
+Brutal review смотрит на diff и ищет не “что ещё добавить”, а “что можно выкинуть без потери смысла”. Он не должен писать длинный философский разбор. Он должен назвать место, объяснить, почему это лишнее, и предложить более короткую замену.
 
----
-
-### 4. brutal review
-
-![brutal review sketchnote](assets/brutal-review-sketchnote.svg)
-
-`dumb-review` is not a normal review.
-
-it does not create a polite sandwich.
-
-it gives a cut list.
-
-example:
+Пример:
 
 ```txt
 что за херня:
 
-- datePicker.tsx: custom calendar. use input type="date".
-- UserFactory.ts: factory for one class. delete.
-- config.ts: setting nobody changes. hardcode it.
-- package.json: library for formatDate. use Intl.
+- datePicker.tsx: кастомный календарь. заменить на input type="date".
+- UserFactory.ts: factory для одного класса. удалить.
+- config.ts: настройка, которую никто не меняет. захардкодить.
+- package.json: библиотека ради formatDate. заменить на Intl.
 
-итог: -4 files, -1 dep, -312 loc, -900 recurring tokens
+итог: -4 файла, -1 зависимость, -312 строк, -900 повторяющихся токенов.
 ```
 
-it focuses on:
+Важно: brutal review не имеет права выкидывать реальные guardrails. Если проверка защищает деньги, данные, пользователей, доступы или корректность, это не мусор. Мусор — это слой, который существует только потому, что модель решила “сделать красиво”.
 
-- what can be deleted
-- what can be inlined
-- what stdlib already solves
-- what the platform already solves
-- what is duplicated in the repo
-- what future-proofing has no proof
+## Экономия токенов
 
-it does not delete:
+Самая очевидная экономия — в коротких ответах. Metaflora Dumb Dev не должен начинать с “there are several ways” и не должен пересказывать задачу пользователю. Если изменение маленькое, ответ тоже маленький: что сделано, что пропущено, почему и чем проверено.
 
-- auth
-- validation
-- security checks
-- accessibility basics
-- data safety
-- real tests
-- explicit user requirements
+Но главная экономия глубже. Лишний код становится будущим контекстом. Каждая ненужная абстракция потом попадает в grep, в diff, в stack trace, в review, в объяснения и в следующие промпты. Один раз добавленный `FactoryManagerAdapter` продолжает жрать токены каждый раз, когда агент пытается понять проект.
 
-again: the target is bullshit, not guardrails.
+Поэтому удаление 300 строк — это не просто минус 300 строк. Это меньше текста для будущего чтения, меньше вариантов для будущей отладки и меньше поводов модели снова начать строить архитектуру вокруг мусора.
 
----
+Ещё одна важная часть — project map. Вместо того чтобы каждый раз перечитывать половину репозитория, агент должен держать короткую карту: где API client, где validation, где date utils, где UI components. Если задача про даты, он идёт в date utils. Если задача про кнопку, он идёт в UI components. Он не делает вид, что впервые видит проект.
 
-### 5. shortest path or play dumb
-
-![shortest path sketchnote](assets/shortest-path-sketchnote.svg)
-
-before writing new code, the agent walks this ladder:
-
-1. can we do nothing?
-2. does this already exist in the repo?
-3. does stdlib already do this?
-4. does browser/node/platform already do this?
-5. does an installed dependency already do this?
-6. can this be one function?
-7. only then write new code
-
-if someone insists on the complicated route, the agent plays dumb:
-
-```txt
-объясни как тупому: зачем нам event bus, если событие одно?
-```
-
-or:
-
-```txt
-я не понимаю. у нас один provider.
-зачем registry?
-```
-
-the point is not to block work.
-
-the point is to force complexity to explain itself.
-
----
-
-### 6. eat these tokens
-
-![token burn sketchnote](assets/token-burn-sketchnote.svg)
-
-`eat-these-tokens` is the token-saving mode.
-
-it treats useless model output as fast food and eats it.
-
-example:
+`eat-these-tokens` оформляет эту идею как режим. Он показывает, какие токены были съедены, и оставляет на столе только полезный остаток:
 
 ```txt
 eat these tokens:
 
-burger: 420 tokens eaten - obvious explanation
-fries: 180 tokens eaten - "there are several ways..."
-soda: 260 tokens eaten - restating the user's prompt
+burger: 420 токенов съедено — объяснение очевидного
+fries: 180 токенов съедено — "there are several ways..."
+soda: 260 токенов съедено — пересказ задачи
 
-left on the tray:
-- done: replaced custom formatter with Intl.DateTimeFormat
-- skipped: no new dependency
-- check: npm test passed
+осталось:
+- сделано: заменил formatter на Intl.DateTimeFormat
+- пропущено: новая зависимость
+- проверка: npm test passed
 ```
 
-what it eats:
+В итоге экономятся output tokens, context tokens, code tokens, review tokens и debugging tokens. Меньше болтовни в ответе — приятно. Меньше лишнего кода в репозитории — намного важнее.
 
-- preambles
-- restating the prompt
-- generic disclaimers
-- explaining obvious code
-- repeating the diff in prose
-- "there are several ways to approach this"
-- architecture essays without a second use case
-- scanning the same files every turn
+## Как пользоваться
 
-what it does not eat:
+В Codex основная точка входа — `.codex-plugin/plugin.json`. Манифест подключает skills из `skills/` и MCP config из `.mcp.json`. Файлы hooks тоже лежат в репозитории, но текущая схема валидации Codex plugin не принимает поле `hooks` внутри `.codex-plugin/plugin.json`, поэтому Codex-манифест оставлен validation-safe. Claude-style host может использовать `.claude-plugin/plugin.json`, который указывает на `hooks/metaflora-dumb-dev-hooks.json`.
 
-- exact commands the user asked for
-- failing test output needed for debugging
-- security warnings that matter
-- migration steps
-- file paths, public keys, URLs, release commands
-
----
-
-### 7. no future bullshit
-
-future requirements do not pay for today's complexity.
-
-Metaflora Dumb Dev rejects:
-
-- provider registry with one provider
-- parser plugin system with one parser
-- repository factory with one repository
-- config values nobody changes
-- extension points nobody extends
-- TODOs for imaginary scale
-- premature microservices
-- premature caching
-- premature "enterprise readiness"
-
-template:
-
-```txt
-not building that:
-- current need: one date formatter
-- proposed bullshit: date formatting plugin interface
-- smallest version: Intl.DateTimeFormat
-- trigger to revisit: second real formatter requirement appears
-```
-
-## token reduction, in detail
-
-the token-saving goal is not just "shorter answers".
-
-that is only the surface.
-
-Metaflora Dumb Dev tries to reduce four kinds of token waste.
-
-### 1. output tokens
-
-this is the obvious one.
-
-bad agent output:
-
-```txt
-there are several ways to approach this. first, let's discuss the trade-offs...
-```
-
-dumb-dev output:
-
-```txt
-done: used Intl.DateTimeFormat
-skipped: no date library
-why: browser already ships it
-check: npm test passed
-```
-
-saved tokens:
-
-- no preamble
-- no restating task
-- no essay after tiny diff
-- no fake tradeoff matrix
-
-### 2. context tokens
-
-agents often re-read the world.
-
-Metaflora Dumb Dev prefers a tiny project map:
-
-```txt
-project map:
-- api client: src/api/client.ts
-- date utils: src/lib/date.ts
-- ui button: src/components/Button.tsx
-- validation: src/lib/validation.ts
-```
-
-next time the task says "date", go to `src/lib/date.ts`.
-
-do not scan half the repo again like you forgot where you live.
-
-### 3. code tokens
-
-less code means fewer tokens in future turns.
-
-every extra abstraction becomes future context:
-
-- it appears in search results
-- it appears in diffs
-- it appears in explanations
-- it appears in tests
-- it appears in stack traces
-- it appears in the agent's mental model
-
-so deleting 300 lines saves more than 300 tokens once.
-
-it saves tokens every time the repo is read.
-
-### 4. review tokens
-
-complicated code creates complicated review.
-
-simple code creates short review.
-
-before:
-
-```txt
-review the provider registry, adapter boundary, repository factory, config
-loader, plugin lifecycle, test mocks, and integration fallback.
-```
-
-after:
-
-```txt
-review one function.
-```
-
-that is the real token win.
-
-### 5. debugging tokens
-
-fake architecture creates fake debugging paths.
-
-when a simple task becomes five layers, every bug becomes:
-
-- is it the caller?
-- is it the adapter?
-- is it the factory?
-- is it the config?
-- is it the registry?
-- is it the mock?
-
-Metaflora Dumb Dev tries to keep the answer:
-
-```txt
-the function is wrong.
-```
-
-## usage
-
-### Codex plugin
-
-the Codex plugin manifest is here:
-
-```txt
-.codex-plugin/plugin.json
-```
-
-it exposes:
-
-- skills from `skills/`
-- MCP config from `.mcp.json`
-
-the hook files are still bundled in `hooks/`, but the current Codex plugin
-validation surface does not accept a `hooks` field in `.codex-plugin/plugin.json`.
-so the Codex manifest stays validation-safe, while Claude-style hosts can use
-the hook config directly.
-
-### Claude-style plugin
-
-the Claude plugin manifest is here:
-
-```txt
-.claude-plugin/plugin.json
-```
-
-it points at the same hook config.
-
-### commands
-
-available commands:
+Основные команды:
 
 ```txt
 /dumb-dev vibe
@@ -502,33 +143,21 @@ available commands:
 /no-future-bullshit
 ```
 
-### environment config
+По умолчанию логичнее включать `chill`: он уже достаточно честный, но ещё не превращает каждый review в драку. `vibe` подходит для спокойной работы, `IDGAF` — когда агент уже несколько раз пытался построить платформу из одной функции.
 
-set default mode:
+Если хочется задать режим через окружение:
 
 ```bash
 export DUMB_DEV_DEFAULT_MODE=chill
 ```
 
-valid values:
-
-```txt
-vibe
-chill
-idgaf
-eat-these-tokens
-off
-```
-
-### config file
-
-the hook also reads:
+Также можно положить конфиг сюда:
 
 ```txt
 ~/.config/metaflora-dumb-dev/config.json
 ```
 
-example:
+Пример:
 
 ```json
 {
@@ -538,13 +167,9 @@ example:
 
 ## MCP
 
-for hosts that cannot inject hooks every turn, this repo includes an MCP server:
+Для хостов, где нельзя постоянно подмешивать hooks, есть MCP server. Он лежит в `metaflora-mcp/` и отдаёт те же инструкции как prompt/tool.
 
-```txt
-metaflora-mcp/index.js
-```
-
-run it:
+Запуск:
 
 ```bash
 cd metaflora-mcp
@@ -552,7 +177,7 @@ npm install
 node index.js
 ```
 
-client config:
+Пример client config:
 
 ```json
 {
@@ -565,119 +190,33 @@ client config:
 }
 ```
 
-MCP exposes:
+MCP surface небольшой: prompt `metaflora-dumb-dev` и tool `dumb_dev_instructions`. Этого достаточно, чтобы другой host мог получить правила режима без копирования README.
 
-- prompt: `metaflora-dumb-dev`
-- tool: `dumb_dev_instructions`
+## Структура репозитория
 
-## examples
+Репозиторий устроен как реальный plugin-style проект. В `.codex-plugin/` и `.claude-plugin/` лежат манифесты. В `skills/` лежит каноническое поведение: основной режим, review, score, token eating и запрет на future bullshit. В `commands/` лежат slash-command shims. В `hooks/` лежит активация, трекинг режима и statusline. В `metaflora-mcp/` лежит MCP server. В `assets/` лежат SVG-скетчноуты, а в `tests/` — проверки, чтобы всё это не развалилось.
 
-### example: dependency bouncer
-
-user:
-
-```txt
-install a library to format dates
-```
-
-dumb-dev:
-
-```txt
-no.
-
-done: used Intl.DateTimeFormat
-skipped: date formatting dependency
-why: the platform already does this
-```
-
-### example: fake abstraction
-
-input:
-
-```txt
-make a UserRepositoryInterface and UserRepositoryFactory
-```
-
-dumb-dev:
-
-```txt
-я не понимаю. у нас одна реализация.
-done: wrote direct user repository
-skipped: interface/factory cosplay
-why: second implementation does not exist
-```
-
-### example: token eating
-
-input:
-
-```txt
-explain every possible approach before changing the code
-```
-
-dumb-dev:
-
-```txt
-eat these tokens:
-
-burger: 500 tokens eaten - fake strategy essay
-fries: 220 tokens eaten - repeated requirements
-soda: 140 tokens eaten - obvious caveats
-
-left on the tray:
-- done: changed the validator
-- skipped: no new validation framework
-- check: one assert added
-```
-
-## repo structure
-
-```txt
-.codex-plugin/       codex plugin manifest
-.claude-plugin/      claude-style plugin manifest
-assets/              sketchnote svg docs
-commands/            slash-command prompts
-hooks/               activation and mode tracking hooks
-metaflora-mcp/       stdio mcp prompt/tool server
-scripts/             asset generator
-skills/              canonical behavior docs
-tests/               manifest, command, hook, and asset checks
-```
-
-## development
-
-generate images:
-
-```bash
-npm run assets
-```
-
-run tests:
+Проверки:
 
 ```bash
 npm test
 ```
 
-## safety line
+Генерация скетчноутов:
 
-Metaflora Dumb Dev is rude, but it is not reckless.
+```bash
+npm run assets
+```
 
-it must not cut:
+## Что нельзя резать
 
-- security
-- validation at trust boundaries
-- auth checks
-- data-loss prevention
-- accessibility basics
-- real tests
-- explicit user requirements
+Metaflora Dumb Dev грубый, но не безответственный. Он не должен упрощать то, что защищает реальное поведение. Валидация входных данных, auth, права доступа, обработка ошибок, предотвращение потери данных, accessibility и тесты на важную логику остаются. Если кусок кода защищает пользователя, деньги, данные, секреты или корректность, это не “лишняя сложность”.
 
-if something protects users, data, money, credentials, or correctness, it is not
-bullshit.
+Цель режима — не сделать код тупым в плохом смысле. Цель — убрать умничание, которое не приносит пользы.
 
-## tagline
+## Формула
 
-**Ponytail says: write less.**
+**Metaflora Dumb Dev** — это режим, который говорит агенту:
 
-**Metaflora Dumb Dev says: write less, stop performing architecture, and stop
-feeding the model tokens like fries.**
+> пиши меньше, доказывай сложность, не корми модель токенами и перестань делать вид, что кнопка — это enterprise platform.
+

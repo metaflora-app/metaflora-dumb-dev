@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
-<title>Metaflora Dumb Dev sketchnote</title>
+<title>Скетчноут Metaflora Dumb Dev</title>
 <style>
   .bg{fill:#fffdf8}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -38,6 +38,6 @@
 <path class="ink" d="M185 190 C145 160, 125 132, 120 98 C165 104, 196 130, 210 170 Z"/>
 <path class="ink" d="M292 162 C305 112, 335 85, 382 78 C384 126, 357 158, 315 181 Z"/>
 <text class="txt h2" x="116" y="398">dumb-dev</text>
-<text class="txt body" x="128" y="430">cut the bullshit</text>
+<text class="txt body" x="128" y="430">режем лишнее</text>
 
 </svg>

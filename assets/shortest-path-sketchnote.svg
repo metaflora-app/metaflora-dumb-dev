@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img">
-<title>Metaflora Dumb Dev sketchnote</title>
+<title>Скетчноут Metaflora Dumb Dev</title>
 <style>
   .bg{fill:#fffdf8}
   .ink{stroke:#111;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
@@ -27,25 +27,25 @@
 </style>
 <rect class="bg" x="0" y="0" width="1400" height="860"/>
 
-<text class="txt h1" x="405" y="70">shortest path or play dumb</text>
-<text class="txt body" x="315" y="115">if complexity cannot explain itself, it does not get merged</text>
+<text class="txt h1" x="405" y="70">короткий путь или тупые вопросы</text>
+<text class="txt body" x="300" y="115">если сложность не может объясниться, она не проходит</text>
 <rect class="fill-blue" x="95" y="170" width="1210" height="560" rx="18"/>
 <path class="ink" d="M98 178 C150 166, 1240 172, 1300 177"/>
 <path class="ink" d="M1301 177 C1310 245, 1307 676, 1297 724"/>
 <path class="ink" d="M1297 724 C1230 736, 175 734, 101 726"/>
 <path class="ink" d="M101 726 C91 666, 93 245, 98 178"/>
-<text class="txt h2" x="145" y="235">1. do nothing</text>
-<text class="txt h2" x="145" y="295">2. reuse repo code</text>
+<text class="txt h2" x="145" y="235">1. не делать вообще</text>
+<text class="txt h2" x="145" y="295">2. переиспользовать код проекта</text>
 <text class="txt h2" x="145" y="355">3. stdlib</text>
 <text class="txt h2" x="145" y="415">4. browser / node / platform</text>
-<text class="txt h2" x="145" y="475">5. installed dependency</text>
-<text class="txt h2" x="145" y="535">6. one function</text>
-<text class="txt h2" x="145" y="595">7. new code, if it survived the walk</text>
+<text class="txt h2" x="145" y="475">5. уже установленная зависимость</text>
+<text class="txt h2" x="145" y="535">6. одна функция</text>
+<text class="txt h2" x="145" y="595">7. новый код, если он выжил</text>
 <path class="ink" d="M710 230 C850 220, 1000 255, 1115 330 S1260 490, 1160 600 S895 675, 760 610"/>
-<text class="txt h2" x="775" y="310">play dumb question:</text>
+<text class="txt h2" x="775" y="310">тупой вопрос:</text>
 <text class="txt body" x="775" y="370">&quot;объясни как тупому:</text>
 <text class="txt body" x="775" y="410">зачем нам event bus,</text>
 <text class="txt body" x="775" y="450">если событие одно?&quot;</text>
-<text class="txt body" x="370" y="785">this saves code tokens, review tokens, debugging tokens, and future maintenance tokens</text>
+<text class="txt body" x="310" y="785">это экономит code tokens, review tokens, debugging tokens и будущую поддержку</text>
 
 </svg>

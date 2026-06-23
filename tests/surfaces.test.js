@@ -60,7 +60,7 @@ test('all sketchnote assets exist and are svg', () => {
     assert.ok(fs.existsSync(file), `${name} asset is missing`);
     const body = fs.readFileSync(file, 'utf8');
     assert.match(body, /^<svg /);
-    assert.match(body, /Metaflora Dumb Dev sketchnote/);
+    assert.match(body, /Скетчноут Metaflora Dumb Dev/);
   }
 });
 
@@ -70,4 +70,3 @@ test('readme references every sketchnote asset', () => {
     assert.match(readme, new RegExp(`assets/${name}`), `${name} is not referenced`);
   }
 });
-
